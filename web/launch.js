@@ -34,18 +34,29 @@ function setMode(next){
  if(next!=='play'&&document.pointerLockElement)document.exitPointerLock();
  $('focus').hidden=next!=='play'||locked;
 }
+const tour=new URLSearchParams(location.search).get('benchmark');
+const tourMode=['potato','high'].includes(tour);
 window.Quay={
+ finishTour(json){
+  this.report=JSON.parse(json);
+  this.report.wasm_capacity_bytes=this.memory?.()||null;
+  $('out').hidden=false;
+  $('out').textContent=t('Save benchmark','שמירת מדידה');
+  $('out').onclick=()=>this.download(JSON.stringify(this.report,null,2),'Freedom-City-benchmark-');
+  $('full').hidden=true;
+  toast('Test complete • Save benchmark','הבדיקה הסתיימה • שמירת מדידה');
+ },
  get he(){return he}, testing:new URLSearchParams(location.search).has('test'),tier:1,locked:false,
  register(send,take,free){bridge={send,take,free}},
  ready(persistent){
- live=true; $('start').hidden=true;document.body.classList.add('running');$('out').hidden=false;canvas.focus();setMode(mode);
+ live=true; $('start').hidden=true;document.body.classList.add('running');$('out').hidden=tourMode;$('in').hidden=tourMode;canvas.focus();setMode(mode);
  if(!persistent)toast('Browser storage unavailable. Export before leaving.','האחסון חסום. כדאי לייצא שמירה לפני היציאה.');
  if(!Quay.testing && 'serviceWorker' in navigator)navigator.serviceWorker.ready.then(r=>r.active?.postMessage('playable')).catch(()=>{});
  if(queued){const text=queued;queued=null;setTimeout(()=>bridge.take(text),300)}
  },
  mode:setMode,lock:look,message:toast,
  update(json){this.info=JSON.parse(json)},
- download(json){const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Freedom-City-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)},
+ download(json,prefix='Freedom-City-'){ const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=prefix+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)},
  quit(){setTimeout(()=>location.reload(),1700)}
 };
 document.addEventListener('pointerlockchange',()=>{
@@ -100,10 +111,10 @@ async function launch(){
  document.head.append(script);
  const [wasm,pack]=await Promise.all([payload('engine.bin'),payload('city.bin').then(res=>res.arrayBuffer()),js]);
  Quay.wasm=wasm;
- const engine=new Engine({executable:'index',canvas,canvasResizePolicy:2,focusCanvasOnStart:true,args:['--main-pack','index.pck'],onExit:()=>location.reload(),onPrintError:e=>console.error(e)});
+ const engine=new Engine({executable:'index',canvas,canvasResizePolicy:2,focusCanvasOnStart:true,args:['--main-pack','index.pck',...(tourMode?['--','--qa','--tour','--'+tour]:[])],onExit:()=>location.reload(),onPrintError:e=>console.error(e)});
  await engine.init('index');
  Quay.wasm=null;
- if(Quay.testing)Quay.memory=()=>engine.rtenv?.HEAP8?.buffer.byteLength||0;
+ if(Quay.testing||tourMode)Quay.memory=()=>engine.rtenv?.HEAP8?.buffer.byteLength||0;
  await engine.preloadFile(pack,'index.pck');
  await engine.start();
  setTimeout(()=>{if(!live)problem(t('The 3D scene did not start. Check WebGL 2 and reload.','העיר לא עלתה. בדקו תמיכה ב־WebGL 2 ונסו מחדש.'))},45000);

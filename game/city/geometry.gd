@@ -78,6 +78,7 @@ func finish_batch():
 			mm.set_instance_color(n,group[3][n])
 		var mi = MultiMeshInstance3D.new()
 		mi.multimesh = mm
+		mi.set_meta("kind",group[0])
 		mi.material_override = paint("",group[1],true)
 		if group[1] == "lit":
 			lit.append(mi.material_override)

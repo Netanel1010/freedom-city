@@ -33,6 +33,7 @@ var slots={}
 var adv=preload("res://quay/adventure.gd").new()
 var monitor=preload("res://quay/monitor.gd").new()
 var web=preload("res://core/web_port.gd").new()
+var scaling=preload("res://core/scaling.gd").new()
 var qa=false
 var last_day=0
 var known=false
@@ -66,6 +67,7 @@ func _ready():
 	hud.g=self
 	menus.g=self
 	get_tree().auto_accept_quit=false
+	scaling.init(self)
 	graphics()
 	apply_state()
 	show_menu("title")
@@ -81,11 +83,12 @@ func t(en,he):
 func graphics():
 	var c=input.cfg
 	var vp=get_viewport()
+	scaling.economical(c.quality==-2)
 	vp.scaling_3d_scale=c.scale
 	camera.far=110. if c.quality< -1 else 164. if c.quality<0 else 510.
 	camera.motion=c.motion
 	adv.art.detail=c.motion and c.quality>=0
-	weather.rain.amount=220 if c.quality<0 else 600 if c.quality<1 else 1800
+	weather.rain.amount=80 if c.quality==-2 else 220 if c.quality<0 else 600 if c.quality<1 else 1800
 	city.sea.material_override.set_shader_parameter("lite",c.quality<1)
 	var quality=maxi(0,c.quality)
 	vp.msaa_3d=[0,0,1,2][quality]
@@ -120,11 +123,13 @@ func apply_state():
 	player.position=Vector3(s.pos[0],s.pos[1],s.pos[2])
 	car.position=Vector3(s.auto[0],0,s.auto[2])
 	car.rotation.y=s.angle
+	car.reset_physics_interpolation()
 	car.driving=s.ride
 	car.lights=s.light
 	car.stop()
 	player.enable(not car.driving)
 	player.person.rotation.y=s.yaw
+	player.reset_physics_interpolation()
 	camera.reset(s.yaw)
 	camera.first=false
 	camera.view_mode=0
@@ -457,6 +462,7 @@ func _physics_process(dt):
 		toast(t("Day %d  •  Rent $%d   /   Sales $%d","יום %d  •  שכירות $%d   /   מכירות $%d")%[s.day,s.last_rent,s.last_income])
 
 func _process(dt):
+	scaling.tick()
 	monitor.tick(self,dt)
 	if web.WEB: web.tick(dt)
 	total+=dt

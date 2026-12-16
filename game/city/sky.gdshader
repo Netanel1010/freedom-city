@@ -1,6 +1,7 @@
 shader_type sky;
 uniform vec3 top : source_color = vec3(.12,.53,.78);
 uniform vec3 rim : source_color = vec3(1.,.87,.66);
+uniform bool simple=false;
 uniform float dusk=0.;
 uniform float night=0.;
 uniform float daylight=1.;
@@ -15,7 +16,7 @@ float cloud(vec2 p){
 void sky(){
 	float y = max(EYEDIR.y,0.);
 	COLOR = mix(rim,top,pow(smoothstep(-.03,.72,y),.52));
-	if (y>.02 && !AT_CUBEMAP_PASS){
+	if (!simple && y>.02 && !AT_CUBEMAP_PASS){
 		vec2 p=EYEDIR.xz/(.08+y)*vec2(1.7,3.)+vec2(TIME*.006,0.);
 		float v=cloud(p)*.55+cloud(p*2.12)*.27+cloud(p*4.6)*.12+cloud(p*8.3)*.06;
 		COLOR=mix(COLOR,vec3(.98,.91,.83)*daylight,.72*smoothstep(.53,.78,v)*smoothstep(.025,.2,y));

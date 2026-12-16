@@ -21,6 +21,7 @@ var weather_time = 0.
 var signals=[]
 var cross_phase=0
 var day = 1.
+var economy=false
 var lamps_enabled = true
 var grounds=[]
 var gate
@@ -557,8 +558,9 @@ func lighting(hour,dt):
 	for l in lights:
 		l.visible=is_night and lamps_enabled
 	stage_light.light_energy=9.+4.*sin(weather_time*4.91)
-	beacon.visible=is_night
+	beacon.visible=is_night and not economy
 	beacon.rotation.y=weather_time*.93
+	if economy and fmod(weather_time,.1)>dt:return
 	for i in seagulls.size():
 		var b=seagulls[i]
 		b.position=Vector3(85+sin(weather_time*.23+i)*26.,13.+i%4+sin(weather_time*.6+i),cos(weather_time*.23+i)*41.)

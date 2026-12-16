@@ -3,6 +3,51 @@ const Person=preload("res://actors/person.gd")
 const Auto=preload("res://actors/car_model.gd")
 var people=[]
 var cars=[]
+var economy=false
+
+# Distant actors keep their live physics and route. One coloured surface replaces
+# the many articulated parts until they approach the player.
+func facade(model):
+	var st=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cube=BoxMesh.new().get_mesh_arrays()
+	for part in model.find_children("*","MeshInstance3D",true,false):
+		if not part.visible or not part.material_override is StandardMaterial3D:continue
+		var tr=model.global_transform.affine_inverse()*part.global_transform
+		var bounds=part.mesh.get_aabb()
+		var size=bounds.size*tr.basis.get_scale().abs()
+		if size.length()<.27:continue
+		var color=part.material_override.albedo_color.srgb_to_linear()
+		for i in cube[Mesh.ARRAY_INDEX]:
+			st.set_color(color)
+			st.set_normal((tr.basis*cube[Mesh.ARRAY_NORMAL][i]).normalized())
+			st.add_vertex(tr*(bounds.get_center()+cube[Mesh.ARRAY_VERTEX][i]*bounds.size))
+	var node=MeshInstance3D.new()
+	node.mesh=st.commit()
+	var mat=StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo=true
+	node.material_override=mat
+	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	model.get_parent().add_child(node)
+	return node
+
+func restore_models():
+	for item in people+cars:
+		if item.has("proxy"):
+			item.proxy.hide()
+			if item.has("model"):item.model.show()
+			else:item.node.hips.show()
+
+func distant(item,model,body,dist2):
+	if not economy:return false
+	var far=dist2>400.
+	if not item.has("proxy"):
+		if not far:return false
+		item.proxy=facade(model)
+	body.visible=not far
+	item.proxy.visible=far and dist2<6084.
+	if item.proxy.visible and model==item.node:item.proxy.transform=model.transform
+	return far
 const IDS=["noa","eli","tal","dan","or","gal","lev","kim","maya","ben"]
 const NAMES=["Noa","Eli","Tal","Dan","Or","Gal","Lev","Kim","Maya","Ben"]
 const HEBREW=["נועה","אלי","טל","דן","אור","גל","לב","קים","מאיה","בן"]
@@ -76,7 +121,9 @@ func tick(dt,player,car,night,phase):
 				speed=1.52+.11*(p.id%4)
 				m.rotation.y=lerp_angle(m.rotation.y,atan2(-to.x,-to.z),1.-exp(-dt*7))
 				m.position=m.position.move_toward(m.position+to,dt*speed)
-		if m.position.distance_squared_to(player)<3600:
+		var distance=m.position.distance_squared_to(player)
+		if distant(p,m,m.hips,distance):continue
+		if distance<3600:
 			m.animate(dt,speed)
 		# Step sideways to leave space for a car that pulls up at the curb.
 		var offset=car.to_local(m.position)
@@ -107,4 +154,5 @@ func tick(dt,player,car,night,phase):
 			c.s=brake_line
 			c.speed=0.
 		place(c)
+		if distant(c,c.model,c.model,m.position.distance_squared_to(player)):continue
 		c.model.motion(dt,c.speed,0.,stop,night)

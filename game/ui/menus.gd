@@ -46,16 +46,18 @@ func change(key):
 		"he","fullscreen","sync","show_fps","motion","detail": c[key]=not c[key]
 		"look": cycle(key,[.5,.75,1.,1.25,1.5,2.,2.5])
 		"quality":
-			cycle(key,[-2,-1,0,1,2,3])
-			c.shadow=maxi(0,c.quality)
-			c.scale=[.5,.67,.85,1.,1.,1.][c.quality+2]
-		"scale": cycle(key,[.5,.67,.75,.85,1.])
+			g.scaling.select(-2 if c.quality==3 else c.quality+1)
+		"auto_mode": cycle(key,[0,1,2])
+		"target": cycle(key,[30,60,120,144,165,0])
+		"scale": cycle(key,[.375,.5,.67,.75,.85,1.])
 		"limit": cycle(key,[30,60,75,90,120,144,165,170,180,240,360,0])
 		"shadow": cycle(key,[0,1,2,3])
 		"defaults":
 			g.input.keys=g.input.DEFAULTS.duplicate()
 			g.input.apply_keys()
 		_: cycle(key,[.0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1.])
+	if key in ["scale","shadow","quality"]:c.auto_mode=0
+	g.scaling.reset()
 	g.input.save_options()
 	if key!="show_fps": g.graphics()
 
@@ -127,6 +129,8 @@ func build():
 			var no=t("Off","כבוי")
 			if not g.web.WEB: add("set_fullscreen",t("Fullscreen","מסך מלא"),yes if c.fullscreen else no)
 			add("set_quality",t("Quality","איכות"),grades[c.quality+2])
+			add("set_auto_mode",t("Auto quality","איכות אוטומטית"),[t("Manual","ידנית"),t("Calibrate","כיול"),t("Adaptive","מתמשכת")][c.auto_mode])
+			add("set_target",t("Target FPS","יעד פריימים"),str(c.target) if c.target else t("Unlimited","ללא הגבלה"))
 			add("set_motion",t("Motion effects","אפקטי תנועה"),yes if c.motion else no)
 			add("set_scale",t("Resolution scale","קנה מידה"),"%d%%"%roundi(c.scale*100))
 			add("set_limit",t("Frame limit","הגבלת פריימים"),c.limit if c.limit else no)

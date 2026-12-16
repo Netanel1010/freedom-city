@@ -75,12 +75,17 @@ func navigate(ev):
 			KEY_ENTER,KEY_KP_ENTER,KEY_SPACE: g.choose(buttons[selected][0])
 			_: return
 
+var panels={}
 func rect(x,y,a,b,c,r=0):
 	if r==0: draw_rect(Rect2(x,y,a,b),c)
 	else:
-		var style=StyleBoxFlat.new()
-		style.bg_color=c
-		style.set_corner_radius_all(r)
+		var id=Vector2i(c.to_rgba32(),r)
+		var style=panels.get(id)
+		if style==null:
+			style=StyleBoxFlat.new()
+			style.bg_color=c
+			style.set_corner_radius_all(r)
+			if panels.size()<64: panels[id]=style
 		draw_style_box(style,Rect2(x,y,a,b))
 
 # x is the edge or centre of the line. Let Godot's text server shape Hebrew.

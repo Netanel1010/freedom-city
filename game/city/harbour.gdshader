@@ -3,11 +3,11 @@ varying vec3 wp;
 uniform bool lite=false;
 void vertex(){
 	wp = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
-	VERTEX.y += .073*sin(wp.z*.8+TIME*1.6)+.052*sin(wp.x*1.4+wp.z*.4-TIME);
+	if(!lite) VERTEX.y += .073*sin(wp.z*.8+TIME*1.6)+.052*sin(wp.x*1.4+wp.z*.4-TIME);
 }
 void fragment(){
 	vec2 p = wp.xz;
-	if(lite){ ALBEDO=vec3(.015,.28,.34)+.025*sin(p.y*2.+TIME); ROUGHNESS=.8; }else{
+	if(lite){ ALBEDO=vec3(.015,.28,.34)+.018*abs(fract(p.y*.42+p.x*.05)-.5); ROUGHNESS=.8; }else{
 	float a = sin(p.y*4.+sin(p.x*2.+TIME)*1.9+TIME*2.);
 	float b = sin(p.x*7.+p.y*2.4-TIME*1.4+sin(p.y*1.8));
 	float c = sin(p.y*9.+TIME*3.+sin(p.x*.8+TIME)*5.);

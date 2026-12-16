@@ -52,6 +52,9 @@ func run(g):
 		if arg.begins_with("--out="): output=arg.substr(6)
 	record("Freedom City / "+Engine.get_version_info().string+" / "+DisplayServer.get_name())
 	if DisplayServer.get_name()=="headless": Engine.max_fps=0
+	if args.has("--tour"):
+		await preload("res://qa/tour.gd").new().run(self,g,args)
+		return
 	if args.has("--adventure"):
 		var expedition=preload("res://qa/adventure.gd").new()
 		await expedition.run(self,g)
@@ -416,6 +419,8 @@ func run(g):
 	g.choose("set_quality")
 	g.choose("set_quality")
 	g.choose("set_scale")
+	check(g.get_viewport().scaling_3d_scale==.375,"minimum resolution scale")
+	g.menus.change("scale")
 	check(g.get_viewport().scaling_3d_scale==.5,"resolution scale")
 	g.input.cfg.scale=1.
 	g.graphics()

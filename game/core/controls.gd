@@ -7,13 +7,14 @@ const DEFAULTS = {
 	"fps":KEY_F3, "festival":KEY_J,"craft":KEY_B,"stats":KEY_F4
 }
 var keys = DEFAULTS.duplicate()
-var cfg = {"he":true, "look":1.0, "quality":2,"scale":1.0,"limit":0,"sync":true,"show_fps":true,
+var cfg = {"auto_mode":1,"target":60,"he":true, "look":1.0, "quality":2,"scale":1.0,"limit":0,"sync":true,"show_fps":true,
 	"shadow":2,"music":0.45,"effects":0.75,"ambient":0.5,"fullscreen":false,"motion":true,"detail":false}
 var path = "user://options.cfg"
 
 func load_options():
 	var file = ConfigFile.new()
 	if file.load(path) == OK:
+		if not file.has_section_key("options","auto_mode"): cfg.auto_mode=0
 		for id in cfg:
 			var v = file.get_value("options",id,cfg[id])
 			if typeof(v) == typeof(cfg[id]):
@@ -40,6 +41,8 @@ func load_options():
 					keys[id]=code
 					break
 	cfg.quality = clampi(cfg.quality,-2,3)
+	cfg.auto_mode=clampi(cfg.auto_mode,0,2)
+	if not cfg.target in [0,30,60,120,144,165]:cfg.target=60
 	cfg.shadow = clampi(cfg.shadow,0,3)
 	apply_keys()
 

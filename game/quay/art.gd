@@ -14,6 +14,8 @@ var burst_point
 var burst_time=0.
 var plot_key=""
 var detail=true
+var economy=false
+var distant_clock=0.
 var ghost_id=-1
 var sea_friend
 
@@ -239,6 +241,10 @@ func tick(dt,s,player):
 			pickups[i].position.y=.047+sin(3.*age+i)*.045 if detail else 0.
 	for i in plots.size():
 		if s.built[i][0]==6: plots[i].get_node("fan").rotate_z(dt*1.3)
+	distant_clock+=dt
+	var distant_update=distant_clock>=.2 or dt==0.
+	var span=distant_clock
+	if distant_update:distant_clock=0.
 	for i in critters.size():
 		var p=critters[i]
 		var a=D.FRIENDS[i]
@@ -247,12 +253,15 @@ func tick(dt,s,player):
 			for part in s.built:
 				if part[0]==0: start=D.site(part)+Vector3(0,0,-1.35).rotated(Vector3.UP,part[3]*PI*.5)
 		var dist=start.distance_to(player)
+		var distant=economy and dist>25.
+		if distant and not distant_update:continue
+		var step=span if distant else dt
 		var target=start+Vector3(sin(age*.83+i),0,cos(age*.65))*.65
 		if dist<4. and dist>1.6: target=start.lerp(player,.24)
 		if p.position.distance_to(start)>5.: p.position=target
 		var heading=player-p.position if dist<6. else target-p.position
-		if heading.length()>.06: p.rotation.y=lerp_angle(p.rotation.y,atan2(-heading.x,-heading.z),1.-exp(-6.*dt))
-		p.position=p.position.lerp(target,1.-exp(-3.*dt))
+		if heading.length()>.06: p.rotation.y=lerp_angle(p.rotation.y,atan2(-heading.x,-heading.z),1.-exp(-6.*step))
+		p.position=p.position.lerp(target,1.-exp(-3.*step))
 		var pulse=absf(sin(age*(2.7+i*.36)+i))
 		p.position.y=pulse*(.22 if dist<4. else .11) if detail else .04
 		p.scale.y=1.+.07*pulse if detail else 1.

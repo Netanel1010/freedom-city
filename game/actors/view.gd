@@ -10,6 +10,7 @@ var focus=Vector3.ZERO
 var snap=true
 var view_mode=0
 var sphere=SphereShape3D.new()
+var cast=PhysicsShapeQueryParameters3D.new()
 
 func _ready():
 	near=.055
@@ -62,7 +63,6 @@ func follow(dt,player,car,inside):
 		focus.y=lerpf(focus.y,target.y,1.-exp(-dt*18.))
 	rotation=Vector3(tilt,yaw,0)
 	if distance>0.:
-		var cast=PhysicsShapeQueryParameters3D.new()
 		cast.shape=sphere
 		cast.transform=Transform3D(Basis.IDENTITY,focus)
 		cast.motion=basis.z*distance
@@ -73,6 +73,7 @@ func follow(dt,player,car,inside):
 	position=focus+basis.z*actual
 	if not driving and actual<.46: player.person.visible=false
 	fov=lerpf(fov,72.+velocity*.39 if driving else 68.,1.-exp(-dt*4.))
+	if snap: reset_physics_interpolation()
 	snap=false
 
 func cinematic(t):

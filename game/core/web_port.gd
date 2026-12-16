@@ -25,7 +25,7 @@ func start():
 	if not api: return
 	g.input.cfg.he=bool(api.he)
 	g.input.cfg.fullscreen=false
-	if not bench:
+	if not bench and not g.qa:
 		if g.slots.has(0): g.load_game(0)
 		elif not FileAccess.file_exists(g.disk.file(0)): g.new_game()
 	api.ready(OS.is_userfs_persistent())
