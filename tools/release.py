@@ -5,7 +5,7 @@ from hashlib import sha256
 from verify_notices import verify
 base=Path(__file__).resolve().parents[1]
 dist=base/'release'
-version='0.4.1'
+version='0.4.2'
 win=dist/('windows-'+version)
 site=dist/'site'
 dest=dist/('SHA256SUMS-'+version+'.txt')

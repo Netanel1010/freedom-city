@@ -20,8 +20,8 @@ jobs:
     permissions:
       contents: read
     env:
-      GODOT: Godot_v4.5.1-stable
-      RELEASE: https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable
+      GODOT: Godot_v4.7.2-stable
+      RELEASE: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,26 +35,26 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            .tools/editor.zip
-            .tools/web_nothreads_release.zip
+            .tools/4.7.2/editor.zip
+            .tools/4.7.2/web_nothreads_release.zip
           key: godot-linux-x64-${{ env.GODOT }}-web-v1
 
       - name: Download and verify Godot
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p .tools/port04
-          cd .tools
+          mkdir -p .tools/web47 .tools/4.7.2
+          cd .tools/4.7.2
           if [[ ! -f editor.zip ]]; then
             curl -fsSL --retry 3 "$RELEASE/${GODOT}_linux.x86_64.zip" -o editor.zip
           fi
-          echo '5bccbed65a94b82c7c319fdb15719ee8113a6e503976cc54e16f1c61fe95f3d74e5e40b8449b5bb89ff7f424574c20af01a4f5ef08b389e4dc338b245185b0b9  editor.zip' | sha512sum -c -
+          echo '9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65  editor.zip' | sha512sum -c -
           if [[ ! -f web_nothreads_release.zip ]]; then
             curl -fsSL --retry 3 "$RELEASE/${GODOT}_export_templates.tpz" -o templates.tpz
-            echo '8a65c73541184fbcf1a7afedb37c9c15ed0f3babdaafe36ff47ccc515548ac84bc7563ba5b94c253e6085b121ac608b7e03d35dfc0b2c8c690a646a8755b57e5  templates.tpz' | sha512sum -c -
+            echo 'ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079  templates.tpz' | sha512sum -c -
             unzip -p templates.tpz 'templates/web_nothreads_release.zip' > web_nothreads_release.zip
           fi
-          echo '7f6c5efc9952f6f02509adfb92298161c0152a1f6a81c0bf9b9f4f913676e9c8  web_nothreads_release.zip' | sha256sum -c -
+          echo 'd3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0  web_nothreads_release.zip' | sha256sum -c -
           unzip -q editor.zip "${GODOT}_linux.x86_64"
           chmod +x "${GODOT}_linux.x86_64"
           echo "EDITOR_BIN=$PWD/${GODOT}_linux.x86_64" >> "$GITHUB_ENV"
@@ -64,15 +64,16 @@ jobs:
         run: |
           set -euo pipefail
           "$EDITOR_BIN" --headless --path game --import
-          for suite in base adventure; do
+          for suite in base adventure festival evening roadtest; do
             timeout 120 "$EDITOR_BIN" --headless --path game --fixed-fps 60 --quit-after 6000 \
-              -- --qa "--$suite" "--out=$PWD/.tools/port04" 2>&1 | tee ".tools/$suite.log"
+              -- --qa "--$suite" "--out=$PWD/.tools/web47" 2>&1 | tee ".tools/$suite.log"
             grep -Eq '^RESULT [1-9][0-9]* passed / 0 failed' ".tools/$suite.log"
+            if grep -q "ERROR:" ".tools/$suite.log"; then exit 1; fi
           done
 
       - name: Export Web and package the site
         run: |
-          "$EDITOR_BIN" --headless --path game --export-release Web "$PWD/.tools/port04/index.html"
+          "$EDITOR_BIN" --headless --path game --export-release Web "$PWD/.tools/web47/index.html"
           python -m pip install --disable-pip-version-check Pillow==12.3.0 playwright==1.65.2
           python tools/package_web.py
           python tools/verify_notices.py release/site

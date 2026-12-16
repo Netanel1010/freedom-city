@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Godot 4.5.1 and GDScript run both builds. game/main.gd initializes the world, switches between menus and physical play, handles inputs and dispatches updates. Actors are in actors, static geometry, weather and lighting in city. The physics step integrates movement and steering. A camera sphere cast shortens follow distance near geometry. Island limits have a separate physics bit so they block walking while the camera can pull back over the sea.
+Godot 4.7.2 and GDScript run both builds. game/main.gd initializes the world, switches between menus and physical play, handles inputs and dispatches updates. Actors are in actors, static geometry, weather and lighting in city. The physics step integrates movement and steering. A camera sphere cast shortens follow distance near geometry. Island limits have a separate physics bit so they block walking while the camera can pull back over the sea.
 
 * core/life.gd owns each life. core/storage.gd validates a v3 payload and SHA-256 envelope, migrates earlier versions, checks the temporary write, backs up valid prior data and attempts recovery. The checksum detects damage, not malicious changes. Device preferences live separately in core/controls.gd.
 * quay/data.gd defines resources, friends, grid limits, plan costs and saved fields. adventure.gd handles collection, crafting, spending, placement, ferry access, plot growth and recovery. art.gd batches static meshes, tracks plants, animates creatures and shows feedback. Extend a plan in data, update bounds and unlocks, implement its model and collision, then test placement, save, removal and refund.

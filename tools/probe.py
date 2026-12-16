@@ -4,7 +4,7 @@ import sys,os,time,json,threading,contextlib
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 root=Path(__file__).resolve().parents[1]
-out=root/'.tools/port04'
+out=root/'.tools/web47'
 out.mkdir(exist_ok=True,parents=True)
 if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8',errors='replace')
 class Site(SimpleHTTPRequestHandler):
@@ -32,7 +32,10 @@ def run(browser='chrome',w=1280,h=720,offline=False):
 def boot(p):
  t=time.monotonic()
  p.click('#play')
- p.wait_for_function("window.Quay.info || document.querySelector('#meter').hidden",timeout=25000)
+ # A fresh graphics profile may spend tens of seconds compiling WebGL shaders.
+ p.wait_for_function("window.Quay.info || document.querySelector('#meter').hidden",timeout=120000)
+ if p.locator('#start').is_visible():
+  raise RuntimeError(p.locator('#phase').inner_text())
  print('launch s',round(time.monotonic()-t,3), p.locator('#phase').text_content(),flush=True)
  print(p.evaluate('Quay.info?.mode'))
 def snap(p,name):

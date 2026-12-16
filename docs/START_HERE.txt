@@ -1,4 +1,4 @@
-FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.1
+FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.2
 Windows x64 • גרסת ניסוי • משחק יחיד ללא צורך בחיבור לרשת
 
 חלצו את התיקייה והפעילו את Freedom City.exe. השמירות משותפות לגרסאות 0.4 במחשב.

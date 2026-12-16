@@ -29,17 +29,17 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            .tools/editor-win.zip
-            .tools/windows_release_x86_64.exe
-          key: godot-win64-4.5.1-stable-v1
+            .tools/4.7.2/editor-win.zip
+            .tools/4.7.2/windows_release_x86_64.exe
+          key: godot-win64-4.7.2-stable-v1
 
-      - name: Prepare verified Godot 4.5.1 binaries on the hosted runner
+      - name: Prepare verified Godot 4.7.2 binaries on the hosted runner
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $url = 'https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/Godot_v4.5.1-stable'
-          New-Item -ItemType Directory -Force .tools | Out-Null
-          Set-Location .tools
+          $url = 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable'
+          New-Item -ItemType Directory -Force .tools/4.7.2 | Out-Null
+          Set-Location .tools/4.7.2
           function Get-GodotArchive($suffix, $file, $expected) {
             if (!(Test-Path -LiteralPath $file)) {
               curl.exe -fsSL --retry 3 "${url}_$suffix" -o $file
@@ -49,11 +49,11 @@ jobs:
               throw "Unexpected checksum for $file"
             }
           }
-          Get-GodotArchive win64.exe.zip editor-win.zip 'ab84df90ead5a888530faaabe744a27678ef7635068883900174fae37f7fc6178d033b551d88963c7dc2466580915a582bbc79aca97c19085900655761f56a27'
+          Get-GodotArchive win64.exe.zip editor-win.zip '83decd58fdf67b9d657958a1ae6bf1929c20785315a81effe245874cdc57acb709bf868e00778a96984338c1b29dafdb453c6847747694621c6ecf5da2259993'
           Expand-Archive -LiteralPath editor-win.zip -DestinationPath .
           $template = 'windows_release_x86_64.exe'
           if (!(Test-Path -LiteralPath $template)) {
-            Get-GodotArchive export_templates.tpz templates.tpz '8a65c73541184fbcf1a7afedb37c9c15ed0f3babdaafe36ff47ccc515548ac84bc7563ba5b94c253e6085b121ac608b7e03d35dfc0b2c8c690a646a8755b57e5'
+            Get-GodotArchive export_templates.tpz templates.tpz 'ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079'
             $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path templates.tpz).Path)
             try {
               [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry("templates/$template"), (Join-Path $PWD $template))
@@ -61,7 +61,7 @@ jobs:
               $archive.Dispose()
             }
           }
-          if ((Get-FileHash -LiteralPath $template).Hash -ne '78ccc576e8f8bffd7ef6ad6f36ebd72a41e609a1052225a55b3407c96ea84065') {
+          if ((Get-FileHash -LiteralPath $template).Hash -ne 'd34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562') {
             throw 'Unexpected Windows template checksum'
           }
 

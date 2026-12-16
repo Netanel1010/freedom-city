@@ -1,6 +1,6 @@
 # FREEDOM CITY • South Quay
 
-**0.4.1 experimental · Echo Isle**
+**0.4.2 experimental · Echo Isle**
 An offline single-player 3D life game in English and Hebrew. Meet Pip, build a home for a creature at Sunyard, bring a disused ferry back to life and find the signal across the bay. The neighbourhood also has work, a market, apartments, vehicles, festival challenges and Parallel Lives.
 
 ![The neighbourhood in the browser](docs/echo/pip.png)
@@ -15,7 +15,7 @@ An offline single-player 3D life game in English and Hebrew. Meet Pip, build a h
 
 * **Windows x64** — extract the entire Windows ZIP, then run `Freedom City.exe`. The game pack is embedded. The build is unsigned. Keep the notices with the game. Each player has their own local progress.
 * **Web** — open the hosted site and press **Play now**. Click in the game to capture the mouse. No account or installer. Use a desktop keyboard and mouse. Opening HTML as a local file cannot load the game. The site package has no public address until you publish it.
-* **Developers** — open `game/project.godot` with Godot 4.5.1 and press F5. See [building, hosting and testing](docs/WEB.md).
+* **Developers** — open `game/project.godot` with Godot 4.7.2 and press F5. See [building, hosting and testing](docs/WEB.md).
 
 ## First trip
 
@@ -42,7 +42,7 @@ R and Z are fixed construction shortcuts. Avoid assigning them to other actions.
 
 ## Save safety
 
-Windows 0.4.1 shares `%APPDATA%\FreedomCity-04` with 0.4.0. Older 0.3 saves stay separate. Use **Esc → Save game → Export save** to write a new JSON and **Esc → Load game → Import save** to transfer a browser save into a free slot. Select the imported slot to play it. Web imports and exports the same JSON via pause. Never publish saves. There is no cloud sync. Let the game finish saving before closing the tab.
+Windows 0.4.2 shares `%APPDATA%\FreedomCity-04` with 0.4.0 and 0.4.1. Older 0.3 saves stay separate. Use **Esc → Save game → Export save** to write a new JSON and **Esc → Load game → Import save** to transfer a browser save into a free slot. Select the imported slot to play it. Web imports and exports the same JSON via pause. Never publish saves. There is no cloud sync. Let the game finish saving before closing the tab.
 
 ## Project guide
 

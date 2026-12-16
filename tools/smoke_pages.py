@@ -22,7 +22,7 @@ def check_game(url):
             page = browser.new_page(viewport={"width": 800, "height": 450})
             errors = []
             page.on("pageerror", lambda exc: errors.append(str(exc)))
-            page.on("console", lambda msg: print(msg.text) if msg.type == "error" else None)
+            page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
             page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
             page.goto(url)
             page.locator("#play").click()

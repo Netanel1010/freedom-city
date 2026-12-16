@@ -13,8 +13,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from verify_notices import ROOT, notice_bytes, verify
 
 
-TOOLS = ROOT / ".tools"
-EDITOR = TOOLS / "Godot_v4.5.1-stable_win64_console.exe"
+TOOLS = ROOT / ".tools/4.7.2"
+EDITOR = TOOLS / "Godot_v4.7.2-stable_win64_console.exe"
 TEMPLATE = TOOLS / "windows_release_x86_64.exe"
 ICON = ROOT / "web/Freedom City.ico"
 EXE = "Freedom City.exe"
@@ -33,7 +33,7 @@ def version_for(tag):
 
 
 def stamp_template(target):
-    """Replace the built-in GODOT_ICON group on a fresh copy of the 4.5.1 template."""
+    """Replace the built-in GODOT_ICON group on a fresh copy of the 4.7.2 template."""
     from ctypes import c_int, c_uint16, c_uint32, c_void_p, c_wchar_p
 
     data = ICON.read_bytes()
@@ -76,8 +76,8 @@ def stamp_template(target):
 def build(work, version):
     game = work / "game"
     shutil.copytree(ROOT / "game", game, ignore=shutil.ignore_patterns(".godot", ".import"))
-    template = work / ".tools" / "freedom_city_release_x86_64.exe"
-    template.parent.mkdir()
+    template = work / ".tools/4.7.2" / "freedom_city_release_x86_64.exe"
+    template.parent.mkdir(parents=True)
     stamp_template(template)
 
     config = game / "project.godot"
@@ -126,7 +126,7 @@ def check_portable(folder, work):
 
 def package(version, output):
     if not EDITOR.is_file() or not TEMPLATE.is_file():
-        raise FileNotFoundError("Place the Godot 4.5.1 Windows editor and template in .tools first")
+        raise FileNotFoundError("Place the Godot 4.7.2 Windows editor and template in .tools/4.7.2 first")
     if output.exists():
         raise FileExistsError(f"Use a fresh output directory: {output}")
     with tempfile.TemporaryDirectory(dir=TOOLS) as tmp:

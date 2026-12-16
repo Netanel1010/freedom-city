@@ -1,6 +1,6 @@
 # FREEDOM CITY · Asset register
 
-Release 0.4.1 • South Quay / Echo Isle
+Release 0.4.2 • South Quay / Echo Isle
 
 Original project materials are covered by the proprietary notice in LICENSE (LICENSE.txt on the website). Third-party components retain their own terms.
 
@@ -17,7 +17,7 @@ Original project materials are covered by the proprietary notice in LICENSE (LIC
 | Lighthouse application icon | Original vector artwork in game/freedom-city.svg, rendered to Windows icon sizes locally | Project source | Same project terms |
 | Game captures | Rendered by this build from the project scene | Project documentation | Screens contain rendered system font glyphs |
 | Segoe UI, Arial, Arial Black or available fallback | Host OS via Godot SystemFont. Microsoft and respective font owners | Host font licences apply | No Windows font files included. Redistribution of the font software is outside this package |
-| Godot Engine 4.5.1, single-thread Web template and Windows x86_64 release template | Godot Engine contributors, official [4.5.1 build](https://github.com/godotengine/godot-builds/releases/tag/4.5.1-stable) | MIT for the engine, component licences listed in GODOT_NOTICES.txt | Keep the copyright, permission and relevant component notices with redistributed builds. Commercial use of the engine is permitted under its licence |
+| Godot Engine 4.7.2, single-thread Web template and Windows x86_64 release template | Godot Engine contributors, official [4.7.2 build](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable) | MIT for the engine, component licences listed in GODOT_NOTICES.txt | Keep the copyright, permission and relevant component notices with redistributed builds. Commercial use of the engine is permitted under its licence |
 | Godot built-in resources and bundled components | Official template and its listed component authors | Full licence and copyright list generated with Engine.get_license_text, get_copyright_info and get_license_info | See licenses/GODOT_NOTICES.txt in the project or GODOT_NOTICES.txt alongside the executable |
 
 No marketplace purchases, external AI runtime services, commercial game files, copied maps or third-party asset packs are part of this build. The portable build tools remain outside the distributed game.

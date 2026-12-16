@@ -122,7 +122,8 @@ def drive():
  menu('video')
  a=inf()['quality']
  menu('set_quality')
- until('Quay.info.quality!='+str(a))
+ # Switching on shadows and MSAA can stall a cold WebGL driver on first use.
+ p.wait_for_function('previous=>Quay.info.quality!==previous',arg=a,timeout=45000)
  print('quality',a,inf()['quality'])
  assert a!=inf()['quality']
  menu('set_limit')

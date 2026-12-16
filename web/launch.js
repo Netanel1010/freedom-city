@@ -78,7 +78,7 @@ async function payload(name){
  for(;;){const {done,value}=await reader.read();if(done)break;
  chunks.push(value);received+=value.byteLength;
  const pct=Math.min(100,received*100/bytes);
- $('meter').value=pct;$('phase').textContent=pct>=100?t('Opening South Quay…','פותחים את רציף דרום…'):Math.floor(pct)+'%   ·   '+(received/1e6).toFixed(1)+' / '+(bytes/1e6).toFixed(1)+' MB';
+ $('meter').value=pct;$('phase').textContent=pct>=100?t('Preparing 3D graphics… The first launch can take a little longer.','מכינים את הגרפיקה התלת־ממדית… ההפעלה הראשונה עשויה להימשך מעט יותר.'):Math.floor(pct)+'%   ·   '+(received/1e6).toFixed(1)+' / '+(bytes/1e6).toFixed(1)+' MB';
  }
  return new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')));
 }

@@ -4,7 +4,7 @@ from hashlib import sha256
 import gzip, shutil, json, sys
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
-raw=root/'.tools/port04'
+raw=root/'.tools/web47'
 out=root/'release/site'
 web=root/'web'
 out.mkdir(exist_ok=True,parents=True)
