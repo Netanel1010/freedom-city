@@ -1,4 +1,4 @@
-# Launch, host and rebuild • 0.4.3
+# Launch, host and rebuild • 0.5.0
 
 ## בדיקה מקומית
 
@@ -33,11 +33,11 @@ To repeat the browser check after packaging, install Python Playwright 1.65.2 in
 git switch main
 git push origin main
 git log -1 --oneline
-git tag -a v0.4.3 -m "Freedom City 0.4.3"
-git push origin refs/tags/v0.4.3
+git tag -a v0.5.0 -m "Freedom City 0.5.0"
+git push origin refs/tags/v0.5.0
 ```
 
-עקבו ב־**Actions → Publish Windows release**. בסיום יופיעו ב־**Releases** קובץ ZIP למחשב וקובץ SHA256SUMS.txt. חלצו את החבילה כולה והפעילו את Freedom City.exe. תג כמו `v0.4.3-beta.1` יפרסם גרסת ניסיון. גם גרסת ניסיון תהיה גלויה למי שיש לו גישה למאגר.
+עקבו ב־**Actions → Publish Windows release**. בסיום יופיעו ב־**Releases** קובץ ZIP למחשב וקובץ SHA256SUMS.txt. חלצו את החבילה כולה והפעילו את Freedom City.exe. תג כמו `v0.5.0-beta.1` יפרסם גרסת ניסיון. גם גרסת ניסיון תהיה גלויה למי שיש לו גישה למאגר.
 
 Push one new tag at a time. Use a unique version for each release. GitHub [limits push events for multiple tags](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). The workflow ignores deleted and moved tags. Tags matching `vMAJOR.MINOR.PATCH` or `MAJOR.MINOR.PATCH` create regular releases. All other tags create prereleases, with filesystem-safe identifiers for unusual names. The tagged commit determines the game content. The displayed version is stamped into a build copy only. The workflow leaves the source branch and the website unchanged.
 
@@ -45,7 +45,7 @@ The Windows runner verifies the official Godot 4.7.2 editor and export template,
 
 ## Manual distribution to other hosts
 
-**Use the contents of Freedom-City-0.4.3-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
+**Use the contents of Freedom-City-0.5.0-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
 
 | Destination | Manual publication |
 |---|---|
@@ -75,10 +75,10 @@ New-Item -ItemType Directory -Force .tools/web47
 & $godot --headless --path game --import
 & $godot --headless --path game --export-release Web "../.tools/web47/index.html"
 python tools/package_web.py
-$env:GITHUB_REF_NAME = 'v0.4.3'
+$env:GITHUB_REF_NAME = 'v0.5.0'
 python tools/windows_release.py
-Expand-Archive release/tagged/Freedom-City-0.4.3-Windows-x64.zip release/windows-0.4.3
-python tools/verify_notices.py release/site release/windows-0.4.3
+Expand-Archive release/tagged/Freedom-City-0.5.0-Windows-x64.zip release/windows-0.5.0
+python tools/verify_notices.py release/site release/windows-0.5.0
 python tools/release.py
 python tools/serve.py
 ```

@@ -1,6 +1,6 @@
 # FREEDOM CITY · Asset register
 
-Release 0.4.3 • South Quay / Echo Isle
+Release 0.5.0 • South Quay / Echo Isle
 
 ## Code · GPL-3.0-only
 
@@ -22,6 +22,7 @@ Third-party materials retain their own licences. References below to generated a
 
 | Work | Source and creator | Licence and attribution | Distribution and commercial notes |
 |---|---|---|---|
+| First Steps key art and social card | Original promotional illustration generated with OpenAI ImageGen for this game using our character and Pip captures. Gameplay images from the game. | Separate assets as above | No third-party stock art |
 | Echo Isle, creatures, grid plans, resources, construction preview, web interface | Original procedural models and game capture in game/quay and web | GPL-3.0-only | Procedural source and launcher code |
 | Heebo variable font | The Heebo Project Authors, [Google Fonts](https://github.com/google/fonts/tree/main/ofl/heebo) | SIL Open Font License 1.1, see Heebo-OFL.txt in the distribution or game/ui in source | Commercial bundling permitted with copyright and licence. Do not sell the font by itself. Respect any reserved font names |
 | District, architecture, furniture, signs, boats, palms, lights, car body and resident models | Original procedural geometry for this project, created with Codex in game/city and game/actors | Project source. No imported mesh licences or external artist credits | GPL-3.0-only for the procedural source |

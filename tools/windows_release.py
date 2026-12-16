@@ -107,7 +107,7 @@ def build(work, version):
 def check_portable(folder, work):
     """Run the actual archived executable without access to the player's save path."""
     env = dict(os.environ, APPDATA=str(work), LOCALAPPDATA=str(work))
-    for suite in ("base", "adventure", "festival", "evening", "roadtest"):
+    for suite in ("base", "adventure", "festival", "evening", "roadtest", "welcome"):
         log = work / f"{suite}.log"
         result = subprocess.run(
             [folder / EXE, "--headless", "--log-file", log.as_posix(), "--fixed-fps", "60",

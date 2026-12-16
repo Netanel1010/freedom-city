@@ -26,6 +26,8 @@ def source_files():
         }:
             names.add(path.relative_to(ROOT).as_posix())
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "tools").glob("*.py"))
+    names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/media").glob("*")
+                 if p.suffix in {".jpg", ".svg"})
     if (ROOT / ".git").exists():
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
         if names.difference(tracked):

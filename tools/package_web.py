@@ -37,10 +37,11 @@ for sz in [192,512]:
     Image.open(out/'icon.png').resize((sz,sz),Image.Resampling.LANCZOS).save(out/f'fc{sz}.png')
 cover=web/'coast.jpg'
 shutil.copyfile(cover,out/cover.name)
+shutil.copyfile(root/'docs/media/social.jpg',out/'social.jpg')
 write('.nojekyll','')
 write_source(out)
 # Source is available on demand and never added to the offline game cache.
-assets=sorted(p.name for p in out.iterdir() if p.name not in ('sw.js','.nojekyll',SOURCE) and p.is_file())
+assets=sorted(p.name for p in out.iterdir() if p.name not in ('sw.js','.nojekyll','social.jpg',SOURCE) and p.is_file())
 key=sha256((read('sw.js')+''.join(sha256((out/p).read_bytes()).hexdigest() for p in assets)).encode()).hexdigest()[:14]
 write('sw.js',read('sw.js').replace('__KEY__',key).replace('__ASSETS__',json.dumps(assets)))
 print('Build',key,'compressed payload',size,'static bytes',sum(p.stat().st_size for p in out.iterdir()))

@@ -90,7 +90,7 @@ jobs:
         run: |
           set -euo pipefail
           "$EDITOR_BIN" --headless --path game --import
-          for suite in base adventure festival evening roadtest; do
+          for suite in base adventure festival evening roadtest welcome; do
             timeout 120 "$EDITOR_BIN" --headless --path game --fixed-fps 60 --quit-after 6000 \
               -- --qa "--$suite" "--out=$PWD/.tools/web47" 2>&1 | tee ".tools/$suite.log"
             grep -Eq '^RESULT [1-9][0-9]* passed / 0 failed' ".tools/$suite.log"
