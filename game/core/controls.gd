@@ -1,0 +1,73 @@
+extends RefCounted
+
+const DEFAULTS = {
+	"forward":KEY_W, "back":KEY_S, "left":KEY_A, "right":KEY_D, "sprint":KEY_SHIFT,
+	"jump":KEY_SPACE, "act":KEY_E, "ride":KEY_F, "camera":KEY_C, "map":KEY_M,
+	"bag":KEY_TAB, "crouch":KEY_CTRL, "walk":KEY_ALT, "lights":KEY_L, "lives":KEY_P,
+	"fps":KEY_F3, "festival":KEY_J,"craft":KEY_B,"stats":KEY_F4
+}
+var keys = DEFAULTS.duplicate()
+var cfg = {"he":true, "look":1.0, "quality":2,"scale":1.0,"limit":0,"sync":true,"show_fps":true,
+	"shadow":2,"music":0.45,"effects":0.75,"ambient":0.5,"fullscreen":false,"motion":true,"detail":false}
+var path = "user://options.cfg"
+
+func load_options():
+	var file = ConfigFile.new()
+	if file.load(path) == OK:
+		for id in cfg:
+			var v = file.get_value("options",id,cfg[id])
+			if typeof(v) == typeof(cfg[id]):
+				cfg[id] = v
+		for id in keys:
+			var code = file.get_value("keys",id,keys[id])
+			if typeof(code) == TYPE_INT and code > 0:
+				keys[id] = code
+		# Older profiles can already use J for another physical action.
+		if not file.has_section_key("keys","festival"):
+			var assigned=keys.duplicate()
+			assigned.erase("festival")
+			var previous=assigned.values()
+			for candidate in [KEY_J,KEY_K,KEY_H,KEY_B,KEY_N,KEY_V,KEY_Y,KEY_T,KEY_X,KEY_U,KEY_I,KEY_O,KEY_R,KEY_Z,KEY_Q,KEY_G,KEY_F4]:
+				if not previous.has(candidate):
+					keys.festival=candidate
+					break
+		for id in ["craft","stats"]:
+			if file.has_section_key("keys",id):continue
+			var used=keys.duplicate()
+			used.erase(id)
+			for code in [keys[id],KEY_K,KEY_Y,KEY_U,KEY_H,KEY_G,KEY_R,KEY_T,KEY_F6,KEY_F7,KEY_F8]:
+				if not used.values().has(code):
+					keys[id]=code
+					break
+	cfg.quality = clampi(cfg.quality,-2,3)
+	cfg.shadow = clampi(cfg.shadow,0,3)
+	apply_keys()
+
+func save_options():
+	var file = ConfigFile.new()
+	for id in cfg:
+		file.set_value("options",id,cfg[id])
+	for id in keys:
+		file.set_value("keys",id,keys[id])
+	file.save(path)
+
+func bind(id,code):
+	for other in keys:
+		if keys[other] == code:
+			keys[other] = keys[id]
+			break
+	keys[id] = code
+	apply_keys()
+	save_options()
+
+func apply_keys():
+	for id in keys:
+		if not InputMap.has_action(id):
+			InputMap.add_action(id)
+		InputMap.action_erase_events(id)
+		var ev = InputEventKey.new()
+		ev.physical_keycode = keys[id]
+		InputMap.action_add_event(id,ev)
+
+func key(id):
+	return OS.get_keycode_string(keys[id]).to_upper()

@@ -1,0 +1,22 @@
+FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.0
+Windows x64 • גרסת ניסוי • משחק יחיד ללא צורך בחיבור לרשת
+
+חלצו את התיקייה והפעילו את Freedom City.exe. השמירות נפרדות מהגרסה הישנה.
+בחרו ״חיים חופשיים״ בתפריט כדי לקבוע את הקצב, מזג האוויר, הצרכים ורמת האתגר.
+לכו ישר מהבית. אספו עצים, אבנים ופירות עם E. תנו פרי לפיפ.
+פתחו סדנה עם B וצרו לוחות פעמיים. לכו לחצר השמש ובנו קן.
+במזח הישן תקנו את המעבורת בעזרת שני לוחות ושתי אבנים. משם אפשר להפליג לאי ההד.
+
+Extract all files and run Freedom City.exe. Single player, offline. Choose Free Life for custom rules.
+Walk ahead from home. Gather wood, stone and berries. Give Pip a berry. Craft boards twice.
+Place a nest at Sunyard, then take two boards and two stones to Echo pier to restore the ferry.
+
+WASD  תנועה ונהיגה / move and drive      Mouse  מצלמה / look
+Shift  ריצה / run      Space  קפיצה או בלם יד / jump or handbrake
+F  רכב / car      E  פעולה / interact      C  מצלמה / view
+B  סדנה / field kit     R  סיבוב / rotate     Z  ביטול בנייה / undo
+J  פסטיבל / festival     M  מפה / map     Tab  תיק / bag     P  חיים מקבילים / Parallel Lives
+F3  FPS     F4  נתונים / frame statistics     Esc  שמירה והגדרות / save and settings
+
+Saves     %APPDATA%\FreedomCity-04
+Keep the included notices with this unsigned experimental build.

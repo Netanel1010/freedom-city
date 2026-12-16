@@ -1,0 +1,112 @@
+----- before
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070
+
+Freedom City / 4.5.1-stable (official) / Windows
+GPU NVIDIA GeForce RTX 4070
+Window (1280, 720) | frame pixels (1280, 720) | scale 1.0
+Native display (2560, 1440) | refresh 170.001007080078 Hz
+High, MSAA 2x, medium shadows, VSync off, uncapped, Forward+
+Engine drawn delta 2024 | Engine fps 408 | end position (-8.8, -0.019216, 11.25082) | draw calls 805
+walk | 2024 frames | 5.002 s | 404.66 fps | median 2.24 ms | p95 3.84 ms | p99 4.81 ms | max 6.27 ms
+Engine drawn delta 2197 | Engine fps 455 | end position (0.0, 0.0, -60.91008) | draw calls 375
+drive | 2197 frames | 5.002 s | 439.22 fps | median 2.06 ms | p95 3.69 ms | p99 4.49 ms | max 6.87 ms
+Engine drawn delta 2197 | Engine fps 428 | end position (-8.8, -0.019531, 3.769989) | draw calls 494
+night_rain | 2197 frames | 5.001 s | 439.35 fps | median 2.01 ms | p95 3.70 ms | p99 4.66 ms | max 7.19 ms
+Engine drawn delta 3675 | Engine fps 694 | end position (106.0, -1.320271, -74.70614) | draw calls 161
+boat | 3675 frames | 5.000 s | 734.95 fps | median 1.23 ms | p95 2.32 ms | p99 3.33 ms | max 6.10 ms
+----- measureFinal
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070
+
+Freedom City / 4.5.1-stable (official) / Windows
+GPU NVIDIA GeForce RTX 4070
+Window (1280, 720) | frame pixels (1280, 720) | scale 1.0
+Native display (2560, 1440) | refresh 170.001007080078 Hz
+High, MSAA 2x, medium shadows, VSync off, uncapped, Forward+
+Engine drawn delta 2145 | Engine fps 459 | end position (-8.8, -0.019171, 8.796236) | draw calls 867
+walk | 2145 frames | 5.001 s | 428.89 fps | median 2.12 ms | p95 3.57 ms | p99 4.19 ms | max 5.51 ms
+Engine drawn delta 2245 | Engine fps 500 | end position (0.0, 0.0, -60.51008) | draw calls 386
+drive | 2245 frames | 5.001 s | 448.93 fps | median 2.02 ms | p95 3.68 ms | p99 4.50 ms | max 7.18 ms
+Engine drawn delta 2336 | Engine fps 494 | end position (-8.8, -0.02575, 1.519264) | draw calls 604
+night_rain | 2336 frames | 5.001 s | 467.12 fps | median 1.90 ms | p95 3.55 ms | p99 4.07 ms | max 6.65 ms
+Engine drawn delta 3649 | Engine fps 726 | end position (106.0, -1.307635, -75.19614) | draw calls 230
+boat | 3649 frames | 5.000 s | 729.79 fps | median 1.23 ms | p95 2.36 ms | p99 3.35 ms | max 5.65 ms
+----- arrivalFinal
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070
+
+Freedom City / 4.5.1-stable (official) / Windows
+GPU NVIDIA GeForce RTX 4070
+Window (1280, 720) | frame pixels (1280, 720) | scale 1.0
+Native display (2560, 1440) | refresh 170.001007080078 Hz
+High, MSAA 2x, medium shadows, VSync off, uncapped, Forward+
+Engine drawn delta 2251 | Engine fps 413 | end position (-8.85, -0.019257, -5.623694) | draw calls 662
+arrival | 2251 frames | 5.001 s | 450.09 fps | median 1.98 ms | p95 3.54 ms | p99 4.17 ms | max 5.84 ms
+Engine drawn delta 1966 | Engine fps 396 | end position (22.0, -0.019871, 40.0) | draw calls 1434
+sunyard | 1966 frames | 5.001 s | 393.09 fps | median 2.29 ms | p95 3.91 ms | p99 4.43 ms | max 6.59 ms
+Engine drawn delta 3577 | Engine fps 729 | end position (165.0, -0.039583, -117.4) | draw calls 304
+island | 3577 frames | 5.000 s | 715.35 fps | median 1.26 ms | p95 2.39 ms | p99 2.86 ms | max 3.90 ms
+----- 1440pFinal
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070
+
+Freedom City / 4.5.1-stable (official) / Windows
+GPU NVIDIA GeForce RTX 4070
+Window (2560, 1440) | frame pixels (2560, 1440) | scale 1.0
+Native display (2560, 1440) | refresh 170.001007080078 Hz
+High, MSAA 2x, medium shadows, VSync off, uncapped, Forward+
+Engine drawn delta 1932 | Engine fps 386 | end position (-8.85, -0.019276, -5.704028) | draw calls 658
+arrival | 1932 frames | 5.002 s | 386.24 fps | median 2.57 ms | p95 3.50 ms | p99 4.10 ms | max 4.78 ms
+Engine drawn delta 1828 | Engine fps 357 | end position (22.0, -0.019871, 40.0) | draw calls 1434
+sunyard | 1828 frames | 5.001 s | 365.54 fps | median 2.61 ms | p95 3.96 ms | p99 4.37 ms | max 6.42 ms
+Engine drawn delta 2208 | Engine fps 444 | end position (165.0, -0.039583, -117.4) | draw calls 304
+island | 2208 frames | 5.001 s | 441.55 fps | median 2.31 ms | p95 2.81 ms | p99 3.67 ms | max 5.64 ms
+----- potatoFinal
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070
+
+Freedom City / 4.5.1-stable (official) / Windows
+GPU NVIDIA GeForce RTX 4070
+Window (1280, 720) | frame pixels (1280, 720) | scale 0.5
+Native display (2560, 1440) | refresh 170.001007080078 Hz
+Potato • shadows off, VSync off, uncapped, Forward+
+Engine drawn delta 3120 | Engine fps 628 | end position (-8.85, -0.019257, -5.623694) | draw calls 235
+arrival | 3120 frames | 5.001 s | 623.94 fps | median 1.44 ms | p95 2.69 ms | p99 3.15 ms | max 6.20 ms
+Engine drawn delta 2703 | Engine fps 540 | end position (22.0, -0.019871, 40.0) | draw calls 508
+sunyard | 2703 frames | 5.004 s | 540.13 fps | median 1.66 ms | p95 3.08 ms | p99 3.57 ms | max 5.59 ms
+Engine drawn delta 4279 | Engine fps 837 | end position (165.0, -0.039583, -117.4) | draw calls 92
+island | 4279 frames | 5.001 s | 855.57 fps | median 1.04 ms | p95 2.09 ms | p99 2.58 ms | max 3.83 ms
+----- caps04
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070
+
+Freedom City / 4.5.1-stable (official) / Windows
+PASS initial FPS preference or saved hidden state
+Cap 170, engine FPS 170
+PASS live frame rate at cap 170
+Cap 144, engine FPS 144
+PASS live frame rate at cap 144
+Cap 120, engine FPS 120
+PASS live frame rate at cap 120
+Cap 60, engine FPS 60
+PASS live frame rate at cap 60
+Cap 30, engine FPS 30
+PASS live frame rate at cap 30
+PASS disabled via graphics menu
+RESULT 7 passed / 0 failed
+----- chromeSound
+chrome 158.0.8127.108
+quality 1 time 5.106 frames 523 fps 102.42851547199373 last 106 scale 0.85 WASM 83689472 pos (-8.85, -0.019371, -4.495006) calls 432
+output level [['GainNode', 'running', 0.12389672547578812], ['AudioWorkletNode', 'running', 0]]
+PASS chrome measure
+----- msedgeSound
+msedge 159.0.4402.55
+quality 1 time 5.074 frames 515 fps 101.49783208513993 last 103 scale 0.85 WASM 83689472 pos (-8.85, -0.019167, -4.575339) calls 429
+output level [['GainNode', 'running', 0.12386544421315193], ['AudioWorkletNode', 'running', 0]]
+PASS msedge measure
+----- firefoxSound
+firefox 159.0
+quality 1 time 5.156 frames 379 fps 73.5065942591156 last 71 scale 0.85 WASM 83689472 pos (-8.85, -0.022009, -4.736006) calls 426
+output level [['GainNode', 'running', 0.03182876016944647], ['AudioWorkletNode', 'running', 0]]
+PASS firefox measure

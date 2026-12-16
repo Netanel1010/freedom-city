@@ -1,0 +1,70 @@
+# Local engine, templates, test runs and distribution packages.
+# Only the top-level qa directory contains output. game/qa is required by main.gd.
+/.tools/
+/dist/
+/release/
+/qa/
+
+# Godot caches and private export credentials. Keep .uid, .import files and presets.
+/game/.godot/
+/game/.import/
+/game/.mono/
+/game/**/*.translation
+export_credentials.cfg
+
+# Local Python and test environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets and overrides
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.local
+
+# Logs, backups and generated builds
+*.log
+*.bak
+*.tmp
+*.temp
+*.exe
+*.zip
+*.pck
+*.wasm
+
+# Personal progress, downloaded browser saves and postcards
+quay_*.json
+Freedom-City-*.json
+quay_*.png
+Freedom-City.png
+melody.json
+options.cfg
+/moments/
+/game/moments/
+
+# Local editor state and OS metadata
+/.codex/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Superseded local documentation. Current guides and captures live in docs/ and docs/echo/.
+/docs/screens/
+/docs/README-030.md
+/docs/AFTER_WORK.md
+/docs/ARCHITECTURE.md
+/docs/FESTIVAL.md
+/docs/PLAN.md
+/docs/REPORT.md
+/docs/ROADMAP.md

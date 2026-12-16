@@ -1,0 +1,37 @@
+# Keep source, documentation and web text consistent across platforms.
+* text=auto eol=lf
+
+# Godot project files are plain text, including resource IDs and import settings.
+*.godot    text
+*.gd       text
+*.gdshader text
+*.tscn     text
+*.tres     text
+*.uid      text
+*.import   text
+*.cfg      text
+*.svg      text
+
+# Windows command scripts need CRLF in the working tree.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Keep assets, compressed game data and executables byte-for-byte intact.
+*.png  binary !eol
+*.jpg  binary !eol
+*.jpeg binary !eol
+*.webp binary !eol
+*.ico  binary !eol
+*.ttf  binary !eol
+*.otf  binary !eol
+*.woff2 binary !eol
+*.ogg  binary !eol
+*.wav  binary !eol
+*.glb  binary !eol
+*.res  binary !eol
+*.scn  binary !eol
+*.bin  binary !eol
+*.wasm binary !eol
+*.pck  binary !eol
+*.exe  binary !eol
+*.zip  binary !eol
