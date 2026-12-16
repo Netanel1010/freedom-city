@@ -19,7 +19,7 @@ def verify(folder, version=None):
         "LICENSE.txt" if (folder / "index.html").is_file() else "LICENSE": "LICENSE",
         "GODOT_NOTICES.txt": "licenses/GODOT_NOTICES.txt",
         "Heebo-OFL.txt": "game/ui/Heebo-OFL.txt",
-        "ASSET_LICENSES.md": "ASSET_LICENSES.md",
+        "ASSET_LICENSES.md": "docs/ASSET_LICENSES.md",
     }
     for name, source in notices.items():
         expected = notice_bytes(source, version)

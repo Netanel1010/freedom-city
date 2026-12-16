@@ -51,12 +51,12 @@ Windows 0.4.3 shares `%APPDATA%\FreedomCity-04` with 0.4.0 through 0.4.2. Older 
 * [Static hosting and build instructions](docs/WEB.md)
 * [Architecture, graphics presets, limitations and roadmap](docs/ECHO.md)
 * [Test results, hardware, performance and playtest checklist](docs/QA04.md)
-* [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](ASSET_LICENSES.md)
+* [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](docs/ASSET_LICENSES.md)
 
 ## Licence
 
-אפשר להוריד ולשחק בחינם. הקוד זמין ברישיון GPLv3 בלבד. לאיורים, לסמל ולתמונות המשחק יש [תנאים נפרדים](ASSET_LICENSES.md).
+אפשר להוריד ולשחק בחינם. הקוד זמין ברישיון GPLv3 בלבד. לאיורים, לסמל ולתמונות המשחק יש [תנאים נפרדים](docs/ASSET_LICENSES.md).
 
-Copyright © 2026 Netanel1010. You may redistribute and modify the original program under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). The program comes without warranty. This includes the code that generates graphics and audio. The [asset register](ASSET_LICENSES.md) sets out the separate terms for standalone artwork and branding. See also the [Godot notices](licenses/GODOT_NOTICES.txt) and [Heebo licence](game/ui/Heebo-OFL.txt).
+Copyright © 2026 Netanel1010. You may redistribute and modify the original program under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). The program comes without warranty. This includes the code that generates graphics and audio. The [asset register](docs/ASSET_LICENSES.md) sets out the separate terms for standalone artwork and branding. See also the [Godot notices](licenses/GODOT_NOTICES.txt) and [Heebo licence](game/ui/Heebo-OFL.txt).
 
 Find the matching project source in `Freedom-City-Source.zip` inside the Windows package or through **Controls → Source** on the Web landing screen.

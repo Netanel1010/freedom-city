@@ -87,7 +87,9 @@ The Web packager checks the engine loader before adapting it to compressed asset
 
 ## Source and artwork
 
-Keep `Freedom-City-Source.zip` alongside the executable or at the site root. The launcher's Controls dialog links to this file on demand. Official packages include matching source, build scripts, notices and build inputs. The standalone source release also includes documentation screenshots. The original code uses GPL-3.0-only. Review [separate artwork terms](../ASSET_LICENSES.md) before publishing your own build. Replace reserved images and branding unless you have permission. When packaging from a checkout, stage reviewed new source files first. The packager rejects untracked source candidates.
+Keep `LICENSE` as the only licence file at the repository root. [Licensee's filename rules](https://github.com/licensee/licensee/blob/main/lib/licensee/project_files/license_file.rb) also match a root file named `ASSET_LICENSES.md`. Keep that register in `docs/`. Both packagers copy it to the top level of the player distribution.
+
+Keep `Freedom-City-Source.zip` alongside the executable or at the site root. The launcher's Controls dialog links to this file on demand. Official packages include matching source, build scripts, notices and build inputs. The standalone source release also includes documentation screenshots. The original code uses GPL-3.0-only. Review [separate artwork terms](ASSET_LICENSES.md) before publishing your own build. Replace reserved images and branding unless you have permission. When packaging from a checkout, stage reviewed new source files first. The packager rejects untracked source candidates.
 
 ## Automated tests
 

@@ -19,7 +19,7 @@ EDITOR = TOOLS / "Godot_v4.7.2-stable_win64_console.exe"
 TEMPLATE = TOOLS / "windows_release_x86_64.exe"
 ICON = ROOT / "web/Freedom City.ico"
 EXE = "Freedom City.exe"
-NOTICES = ("LICENSE", "ASSET_LICENSES.md", "licenses/GODOT_NOTICES.txt", "game/ui/Heebo-OFL.txt")
+NOTICES = ("LICENSE", "docs/ASSET_LICENSES.md", "licenses/GODOT_NOTICES.txt", "game/ui/Heebo-OFL.txt")
 FILES = (EXE, ICON.name, "START_HERE.txt", SOURCE, *(Path(f).name for f in NOTICES))
 
 

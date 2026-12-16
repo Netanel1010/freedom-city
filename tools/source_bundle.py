@@ -11,7 +11,7 @@ SOURCE = "Freedom-City-Source.zip"
 def source_files():
     names = set("""
         LICENSE README.md .gitignore .gitattributes CHANGELOG.md CONTRIBUTING.md
-        ASSET_LICENSES.md Play-Web.cmd licenses/GODOT_NOTICES.txt
+        docs/ASSET_LICENSES.md Play-Web.cmd licenses/GODOT_NOTICES.txt
         docs/ECHO.md docs/WEB.md docs/QA04.md docs/START_HERE.txt
         .github/workflows/pages.yml .github/workflows/windows-release.yml
         game/project.godot game/export_presets.cfg game/main.tscn game/main.gd
