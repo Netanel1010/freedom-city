@@ -15,7 +15,7 @@ const PIECES=[
 	["Cabin","בקתת עץ",[0,2,0,3,0]],
 	["Tide lamp","מנורת גאות",[0,1,0,0,1]],
 	["Mist collector","משאבת ערפל",[0,2,0,1,1]]]
-const START={"supply":[0,0,0,0,0],"picked":[],"bonds":[0,0,0,0],"built":[],"restored":false,"isle":false,"found":false,"treads":false,"gathered":0,"crafts":0,"tide":0.,"guided":true,"rules":[0,0,0,0,0,0,0,0],"phase":0}
+const START={"lesson":0,"supply":[0,0,0,0,0],"picked":[],"bonds":[0,0,0,0],"built":[],"restored":false,"isle":false,"found":false,"treads":false,"gathered":0,"crafts":0,"tide":0.,"guided":true,"rules":[0,0,0,0,0,0,0,0],"phase":0}
 const FREE=[1,1,1,1,1,1,1,1]
 const DOCK=Vector3(93,0,-35)
 const LAND=Vector3(165,0,-116)
@@ -29,6 +29,9 @@ static func whole(x,limit):
 	return typeof(x) in [TYPE_INT,TYPE_FLOAT] and x>=0 and x<=limit and x==floor(x)
 
 static func valid(d):
+	if not d is Dictionary:return false
+	if not d.has("lesson"): d.lesson=10
+	if not whole(d.lesson,10):return false
 	for k in START:
 		if not d.has(k): return false
 		if typeof(START[k])==TYPE_INT:

@@ -43,7 +43,8 @@ func cycle(key,values):
 func change(key):
 	var c=g.input.cfg
 	match key:
-		"he","fullscreen","sync","show_fps","motion","detail": c[key]=not c[key]
+		"he","fullscreen","sync","show_fps","motion","detail","assist": c[key]=not c[key]
+		"text":cycle(key,[100,115,130])
 		"look": cycle(key,[.5,.75,1.,1.25,1.5,2.,2.5])
 		"quality":
 			g.scaling.select(-2 if c.quality==3 else c.quality+1)
@@ -97,6 +98,7 @@ func build():
 			add("settings",t("Settings","הגדרות"))
 			add("lives",t("Parallel Lives","חיים מקבילים"),g.input.key("lives"))
 			add("title",t("Save and return to title","שמירה וחזרה לתפריט הראשי"))
+			add("lesson",t("Skip first steps","דילוג על ההדרכה") if s.lesson<10 else t("Replay first steps","הדרכה מחדש"),"F1")
 			add("quit",t("Save and exit","שמירה ויציאה"))
 		"load","save":
 			title=t("Save game","שמירה") if id=="save" else t("Load game","טעינת משחק")
@@ -122,6 +124,8 @@ func build():
 			add("bindings",t("Key bindings","מיפוי מקשים"))
 			add("video",t("Graphics","גרפיקה"))
 			add("sound",t("Audio","שמע"))
+			add("set_text",t("Text size","גודל טקסט"),str(c.text)+"%")
+			add("set_assist",t("Level camera while walking","יישור מצלמה בהליכה"),t("On","פעיל") if c.assist else t("Off","כבוי"))
 		"video":
 			title=t("Graphics","גרפיקה")
 			var grades=[t("Potato","חסכוני במיוחד"),t("Very low","נמוכה מאוד"),t("Low","נמוכה"),t("Medium","בינונית"),t("High","גבוהה"),t("Ultra","מרבית")]
@@ -159,6 +163,8 @@ func build():
 			title=t("Day pack","התיק שלי")
 			subtitle=t("Focaccia × %d","פוקצ׳ה × %d")%s.snacks
 			if s.job==1: subtitle+=t("    /    Lighthouse parcel","    /    משלוח למגדלור")
+			for i in 4:
+				subtitle+="   •   "+g.adv.pair(g.adv.D.MATERIALS[i])+" "+str(s.supply[i])
 			fields=[[t("Wallet","ארנק"),cash],[t("Reputation","מוניטין"),str(s.rep)],[t("Experience","ניסיון"),str(s.xp)+" XP"],[t("Joy","אושר"),"%d%%"%s.joy]]
 			add("workshop",t("Field kit","סדנה"),g.input.key("craft"))
 			add("festival",t("Harbour Festival","פסטיבל הנמל"),g.input.key("festival"))

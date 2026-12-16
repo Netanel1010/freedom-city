@@ -31,6 +31,7 @@ var total=0.
 var waiting=""
 var slots={}
 var adv=preload("res://quay/adventure.gd").new()
+var coach=preload("res://quay/coach.gd").new()
 var monitor=preload("res://quay/monitor.gd").new()
 var web=preload("res://core/web_port.gd").new()
 var scaling=preload("res://core/scaling.gd").new()
@@ -144,10 +145,15 @@ func apply_state():
 	fest.music_time=0.
 	fest.sync()
 	adv.reset()
+	coach.reset(self)
 
 func save(slot=0,manual=false):
+	var finishing=manual and s.lesson==9
+	if finishing:s.lesson=10
 	var ok=disk.write(slot,snapshot())
+	if finishing and not ok:s.lesson=9
 	if not ok: toast(t("Save failed • previous file retained","השמירה נכשלה. הקובץ הקודם נשמר"))
+	elif finishing:toast(t("Saved! Choose Continue to come back.","נשמר! כדי לחזור בחרו המשך משחק."))
 	elif manual: toast(t("Game saved","המשחק נשמר"))
 	timer=0.
 	return ok
@@ -177,6 +183,7 @@ func toast(text):
 
 func show_menu(id):
 	mode=id
+	if id=="bag" and s.lesson==6:s.lesson=7
 	anim=0.
 	waiting=""
 	hud.selected=0
@@ -225,8 +232,22 @@ func close_game():
 
 func _input(ev):
 	if file_dialog_open: return
+	if ev is InputEventJoypadButton and ev.pressed and waiting=="":
+		var pad={JOY_BUTTON_START:KEY_ESCAPE,JOY_BUTTON_B:KEY_ESCAPE,JOY_BUTTON_DPAD_UP:KEY_UP,JOY_BUTTON_DPAD_DOWN:KEY_DOWN,JOY_BUTTON_DPAD_LEFT:KEY_LEFT,JOY_BUTTON_DPAD_RIGHT:KEY_RIGHT}
+		if mode=="play":
+			pad.merge({JOY_BUTTON_X:input.keys.act,JOY_BUTTON_Y:input.keys.ride,JOY_BUTTON_RIGHT_SHOULDER:input.keys.craft,JOY_BUTTON_BACK:input.keys.bag})
+		else:pad[JOY_BUTTON_A]=KEY_ENTER
+		if pad.has(ev.button_index):
+			var code=pad[ev.button_index]
+			ev=InputEventKey.new()
+			ev.keycode=code
+			ev.physical_keycode=code
+			ev.pressed=true
 	if web.WEB and web.input(ev): return
 	if mode=="play" and ev is InputEventKey and ev.pressed and not ev.echo:
+		if ev.keycode==KEY_F1 and not KEY_F1 in input.keys.values():
+			coach.toggle(self)
+			return
 		if ev.physical_keycode==KEY_Z and not car.driving:
 			adv.unbuild()
 			return
@@ -405,7 +426,9 @@ func objective():
 
 func goal_point():
 	var id=objective()
-	if id=="expedition":return adv.guide()
+	if id=="expedition":
+		if coach.active(self) and coach.point!=null:return coach.point
+		return adv.guide()
 	if id=="task": return fest.pinned()
 	if id=="gate": return story.checkpoint(s)
 	if id=="car": return car.position
@@ -450,7 +473,13 @@ func _physics_process(dt):
 	if s.race:
 		city.gate.position=story.checkpoint(s)
 		city.gate.rotation.y=PI/2 if s.race%2==0 else 0.
+	for device in Input.get_connected_joypads():
+		var axes=Vector2(Input.get_joy_axis(device,JOY_AXIS_RIGHT_X),Input.get_joy_axis(device,JOY_AXIS_RIGHT_Y))
+		if axes.length()>.2:camera.look(axes*dt*920.,input.cfg.look)
+	if input.cfg.assist and not car.driving and camera.manual< -1. and player.velocity.length_squared()>1.:
+		camera.tilt=lerpf(camera.tilt,-.17,1.-exp(-dt*2.))
 	camera.follow(dt,player,car,s.inside)
+	coach.tick(self)
 	adv.tick(dt)
 	fest.roam(dt)
 	if mode!="play": return
@@ -532,6 +561,7 @@ func choose(id):
 		menus.change(id.trim_prefix("set_"))
 	else:
 		match id:
+			"lesson": coach.toggle(self)
 			"new":
 				if slots.has(0): show_menu("confirm")
 				else: new_game()

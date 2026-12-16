@@ -1,4 +1,5 @@
 extends "res://city/geometry.gd"
+var eyes=[]
 var hips
 var chest
 var head
@@ -49,8 +50,13 @@ func build(coat="e86a32",pants="25334b",skin="bc7957",hair="352739",player=false
 	ball(Vector3(0,-.019,-.18),Vector3(.058,.079,.052),skin)
 	ball(Vector3(0,-.082,-.165),Vector3(.081,.014,.014),"854942")
 	for k in [-1,1]:
+		base=head
 		ball(Vector3(.167*k,-.013,0),Vector3(.055,.108,.071),skin)
-		ball(Vector3(.062*k,.019,-.157),Vector3(.029,.042,.023),"302839")
+		var eye=ball(Vector3(.062*k,.016,-.163),Vector3(.038,.051,.026),"241f30")
+		eyes.append(eye)
+		if player:
+			ball(Vector3(.062*k+.005,.025,-.175),Vector3(.011,.012,.006),"fff9e8")
+			ball(Vector3(.038*k,-.078,-.166),Vector3(.024,.012,.014),"854942",Vector3(0,0,.51*k))
 		ball(Vector3(.065*k,.065,-.157),Vector3(.071,.02,.018),hair)
 		base=chest
 		if player:

@@ -52,6 +52,10 @@ func run(g):
 		if arg.begins_with("--out="): output=arg.substr(6)
 	record("Freedom City / "+Engine.get_version_info().string+" / "+DisplayServer.get_name())
 	if DisplayServer.get_name()=="headless": Engine.max_fps=0
+	if args.has("--welcome"):
+		await preload("res://qa/welcome.gd").new().run(self,g)
+		await finish()
+		return
 	if args.has("--tour"):
 		await preload("res://qa/tour.gd").new().run(self,g,args)
 		return

@@ -91,6 +91,7 @@ func rect(x,y,a,b,c,r=0):
 # x is the edge or centre of the line. Let Godot's text server shape Hebrew.
 func label(string,x,y,px=22,col=PAPER,align=0,font=null,limit=0):
 	if not font: font=bold
+	if px<=26:px=mini(30,roundi(px*g.input.cfg.text*.01))
 	var txt=str(string)
 	var width=font.get_string_size(txt,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
 	if limit>0 and width>limit:
@@ -151,7 +152,7 @@ func item(row,x,y,width,height,main=false):
 		draw_circle(Vector2(start+inward*12,mid),11,Color(g.fest.D.PAINT[int(row[0].right(1))]),true,-1,true)
 		start+=inward*42
 	if row[2]!="":
-		var valwidth=minf(width*.47,bold.get_string_size(row[2],HORIZONTAL_ALIGNMENT_LEFT,-1,20).x)
+		var valwidth=minf(width*.47,bold.get_string_size(row[2],HORIZONTAL_ALIGNMENT_LEFT,-1,roundi(.2*g.input.cfg.text)).x)
 		label(row[2],end,mid,20,c if hot else MINT,1.-align,bold,valwidth+1)
 		space=width-64-valwidth
 	elif main or hot:
@@ -210,12 +211,12 @@ func modal():
 			var offset=95.
 			for word in words:
 				if regular.get_string_size(part+" "+word,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x>width-68:
-					label(part,start,y+offset,21,DIM,a,regular)
+					label(part,start,y+offset,21,DIM,a,regular,width-66)
 					part=""
 					offset+=27
 				part+=(" " if part!="" else "")+word
-			label(part,start,y+offset,21,DIM,a,regular)
-		else: label(m.subtitle,start,y+104,21,DIM,a,regular)
+			label(part,start,y+offset,21,DIM,a,regular,width-66)
+		else: label(m.subtitle,start,y+104,21,DIM,a,regular,width-66)
 	var top=y+151
 	for pair in m.fields:
 		label(pair[0],x+37+(width-74)*a,top+4,22,DIM,a,regular)
@@ -307,7 +308,9 @@ func hud():
 	if goal=="park" and s.job==3: name=t("Tune the park sculpture","כיוון הצלילים בפסל שבפארק")
 	if goal=="gate":
 		name=t("Gate %d of 7    /    %.1f s left","שער %d מתוך 7    /    נותרו %.1f שנ׳")%[s.race,maxf(0.,55.-s.time)]
-	if goal!="":
+	var guiding=g.coach.active(g)
+	if guiding:g.coach.draw(self)
+	elif goal!="":
 		rect(41,38,448,91,SHADE,13)
 		rect(41,49,5,69,SUN,2)
 		label(g.fest.title(s.task) if goal=="task" else t("DESTINATION","יעד נוכחי"),68+int(he)*390,64,17,SUN,int(he))
@@ -317,11 +320,12 @@ func hud():
 		rect(41,38,402,61,SHADE,12)
 		label(t("Quay Run at Spark Auto   •   Open map","מרוץ הרציף במוסך ספארק • פתיחת מפה")+"   ["+c.key("map")+"]",241,68,20,SUN,.5,bold,374)
 	var chip_y=141 if goal!="" else 110 if s.best==0 and not s.inside else 38
-	rect(41,chip_y,262,43,SHADE,10)
-	rect(51,chip_y+6,42,31,SUN,6)
-	label(c.key("festival"),72,chip_y+20,18,INK,.5,bold,37)
-	label(t("Quay festival","פסטיבל הנמל"),163,chip_y+20,19,PAPER,.5,bold,121)
-	label("%d / 9"%g.fest.D.bits(s.stamps),262,chip_y+20,18,MINT,.5)
+	if not guiding:
+		rect(41,chip_y,262,43,SHADE,10)
+		rect(51,chip_y+6,42,31,SUN,6)
+		label(c.key("festival"),72,chip_y+20,18,INK,.5,bold,37)
+		label(t("Quay festival","פסטיבל הנמל"),163,chip_y+20,19,PAPER,.5,bold,121)
+		label("%d / 9"%g.fest.D.bits(s.stamps),262,chip_y+20,18,MINT,.5)
 	rect(w-349,38,307,98,SHADE,14)
 	label("$%d"%s.cash,w-327,69,31,MINT)
 	label(t("Day %d","יום %d")%s.day+"   "+g.life.current_time(),w-63,69,21,PAPER,1)
@@ -345,6 +349,8 @@ func hud():
 	if g.adv.project>=0:
 		rect(w*.5-310,h-193,620,56,SHADE,11)
 		var help=t("Place • E    Rotate • R    Cancel • Esc","הצבה E   סיבוב R   ביטול Esc") if g.adv.project!=7 else t("Remove • E    Cancel • Esc","פירוק E   ביטול Esc")
+		help=help.replace("E ",c.key("act")+" ")
+		if not g.adv.allowed:help=t("Blocked • Move or turn   /   Esc cancels","המקום חסום • זוזו או הסתובבו   /   Esc לביטול")
 		label(help,w*.5,h-167,22,MINT if g.adv.allowed else Color("ff9074"),.5)
 	elif g.focus_id!="": prompts.append([c.key("act"),g.menus.place(g.focus_id)])
 	if g.near_auto or driving: prompts.append([c.key("ride"),t("Exit car","יציאה מהרכב") if driving else t("Drive","נהיגה")])
@@ -356,7 +362,7 @@ func hud():
 		label(item_data[1],w*.5+20,y+25,22,PAPER,.5,bold,222)
 		y-=59
 	var hints=["["+c.key("bag")+"]  "+t("Bag","תיק"),"["+c.key("camera")+"]  "+t("View","מצלמה"),"[ESC]  "+t("Pause","השהיה")]
-	if not s.inside:
+	if not s.inside and not guiding:
 		rect(41,chip_y+50,262,43,SHADE,10)
 		label("["+c.key("craft")+"]   "+t("Craft & build","יצירה ובנייה"),172,chip_y+70,20,MINT,.5)
 	var width=366
@@ -371,8 +377,8 @@ func hud():
 		label("R" if g.car.speed<-.1 else "D",w-65,h-183,28,MINT,1)
 		label(t("Fuel %d%%     Body %d%%","דלק %d%%     תקינות %d%%")%[s.fuel,s.condition],w-197,h-132,19,PAPER,.5)
 
-func pin(world,distance):
-	if distance<2.9:return
+func pin(world,distance,close=false):
+	if distance<2.9 and not close:return
 	var on=g.camera.unproject_position(world)
 	if g.camera.is_position_behind(world):
 		var side=g.camera.to_local(world).x
@@ -380,7 +386,7 @@ func pin(world,distance):
 	on.x=clampf(on.x,63,w-63)
 	var top=219 if g.input.cfg.show_fps and on.x>w-214 else 171
 	on.y=clampf(on.y,267 if on.x<340 else top,h-191)
-	var y=on.y+3.*sin(g.total*2.9)
+	var y=on.y+(3.*sin(g.total*2.9) if g.input.cfg.motion else 0.)
 	draw_circle(Vector2(on.x,y),19,INK,true,-1,true)
 	draw_arc(Vector2(on.x,y),18,0.,TAU,40,SUN,2.5,true)
 	var pts=PackedVector2Array()

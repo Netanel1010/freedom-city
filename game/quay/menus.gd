@@ -29,6 +29,8 @@ static func build(m):
 		"workshop":
 			m.title=g.t("Sunyard • Field kit","חצר השמש • סדנה")
 			m.subtitle=inv
+			if s.lesson==8 and g.here().distance_to(D.YARD)<=4. and not g.car.driving:
+				m.add("piece_0",g.t("Build Pip’s nest","בניית קן לפיפ"),g.t("1 board + 1 stone","לוח ואבן"))
 			m.add("craft",g.t("Make 2 boards","יצירת שני לוחות"),g.t("2 wood","2 עצים"))
 			m.add("plans",g.t("Build in Sunyard","בנייה בחצר השמש"),str(s.built.size()))
 			m.add("journal",g.t("Field journal","יומן מסע"))

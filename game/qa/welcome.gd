@@ -1,0 +1,80 @@
+extends RefCounted
+
+func run(q,g):
+	g.new_game()
+	await q.wait_ticks(6)
+	q.check(g.coach.active(g) and g.s.lesson==0,"first walk")
+	await q.shot("first")
+	q.tap(KEY_F1)
+	q.check(g.s.lesson==10,"skip")
+	g.choose("lesson")
+	Input.action_press("forward")
+	await q.wait_ticks(22)
+	Input.action_release("forward")
+	q.check(g.s.lesson==1,"walk to advance")
+	g.camera.look(Vector2(65,0),1.)
+	await q.wait_ticks()
+	q.check(g.s.lesson==2,"look around")
+	g.menus.change("text")
+	g.menus.change("text")
+	g.menus.change("assist")
+	q.check(g.input.cfg.text==130 and g.input.cfg.assist,"large text and camera assist")
+	await q.shot("gather")
+	for i in 3:
+		q.move_to(g.adv.art.pickups[i].position)
+		q.tap(KEY_E)
+		await q.wait_ticks()
+		q.check(g.s.lesson==i+3,"guided gathering "+str(i))
+	q.move_to(g.adv.art.critters[0].position+Vector3.BACK*1.55)
+	q.tap(KEY_E)
+	await q.wait_ticks()
+	q.check(g.s.lesson==6,"meet Pip")
+	q.tap(KEY_TAB)
+	await q.shot("bag")
+	q.tap(KEY_TAB)
+	q.tap(KEY_B)
+	g.choose("craft")
+	await q.wait_ticks()
+	q.check(g.s.lesson==8 and g.mode=="play","guided crafting")
+	q.move_to(g.adv.D.YARD)
+	await q.wait_ticks()
+	q.tap(KEY_B)
+	g.menus.build()
+	q.check(g.menus.options[0][0]=="piece_0","quick build")
+	g.choose("piece_0")
+	await q.wait_ticks()
+	await q.shot("nest")
+	q.tap(KEY_E)
+	await q.wait_ticks()
+	q.check(g.s.lesson==9,"first build")
+	q.tap(KEY_ESCAPE)
+	g.choose("save")
+	g.choose("save_1")
+	q.check(g.load_game(1) and g.s.lesson==10,"finish and reload")
+	g.choose("lesson")
+	q.check(g.s.lesson==0 and g.s.built.size()==1,"replay keeps build")
+	var legacy=g.snapshot()
+	legacy.paths[legacy.active].erase("lesson")
+	q.check(g.disk.write(2,legacy) and g.load_game(2) and g.s.lesson==10,"pre-coach save")
+	var person=g.player.person
+	for eye in person.eyes:q.check(eye.get_parent()==person.head,"eye anchored to head")
+	q.check(person.eyes.size()==2 and person.eyes[0].position.x<0 and person.eyes[1].position.x>0,"two eyes")
+	g.input.cfg.he=false
+	g.input.cfg.text=100
+	g.s.rules[4]=1
+	g.s.hour=16.4
+	q.move_to(Vector3(86,0,-27))
+	await q.wait_ticks(32)
+	g.adv.photo=true
+	g.show_menu("pause")
+	var cam=g.camera
+	var p=g.player.position
+	for grade in [-2,3]:
+		g.scaling.select(grade)
+		g.graphics()
+		for shot in [["front",Vector3(0,1.67,-.74),1.62,16.4],["side",Vector3(-1.1,1.69,-.04),1.6,16.4],["back",Vector3(0,2,2.5),1.2,16.4],["night",Vector3(.21,1.65,-.79),1.62,22.],["wide",Vector3(1,2,-3.2),1.18,16.4]]:
+			g.city.lighting(shot[3],0.)
+			cam.position=p+shot[1]
+			cam.look_at(p+Vector3.UP*shot[2])
+			cam.reset_physics_interpolation()
+			await q.shot(shot[0]+str(grade))

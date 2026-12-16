@@ -17,6 +17,7 @@ func run(suite,game,args):
 	g.input.cfg.merge({"quality":-2 if potato else 2,"shadow":0 if potato else 2,"scale":.5 if potato else 1.,"sync":false,"limit":0,"he":false},true)
 	g.graphics()
 	g.new_game()
+	g.s.lesson=10
 	await q.wait_ticks(8)
 	report.merge({"version":ProjectSettings.get_setting("application/config/version"),"engine":Engine.get_version_info().string,"platform":OS.get_name(),"window":str(g.get_viewport().get_visible_rect().size),"pixels":str(DisplayServer.window_get_size()),"scale":g.input.cfg.scale,"preset":"potato" if potato else "high","nodes":g.get_tree().get_node_count(),"colliders":g.find_children("*","CollisionShape3D",true,false).size()})
 	for stop in STOPS:

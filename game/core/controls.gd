@@ -7,7 +7,7 @@ const DEFAULTS = {
 	"fps":KEY_F3, "festival":KEY_J,"craft":KEY_B,"stats":KEY_F4
 }
 var keys = DEFAULTS.duplicate()
-var cfg = {"auto_mode":1,"target":60,"he":true, "look":1.0, "quality":2,"scale":1.0,"limit":0,"sync":true,"show_fps":true,
+var cfg = {"text":100,"assist":false,"auto_mode":1,"target":60,"he":true, "look":1.0, "quality":2,"scale":1.0,"limit":0,"sync":true,"show_fps":true,
 	"shadow":2,"music":0.45,"effects":0.75,"ambient":0.5,"fullscreen":false,"motion":true,"detail":false}
 var path = "user://options.cfg"
 
@@ -40,6 +40,7 @@ func load_options():
 				if not used.values().has(code):
 					keys[id]=code
 					break
+	if not cfg.text in [100,115,130]: cfg.text=100
 	cfg.quality = clampi(cfg.quality,-2,3)
 	cfg.auto_mode=clampi(cfg.auto_mode,0,2)
 	if not cfg.target in [0,30,60,120,144,165]:cfg.target=60
@@ -71,6 +72,16 @@ func apply_keys():
 		var ev = InputEventKey.new()
 		ev.physical_keycode = keys[id]
 		InputMap.action_add_event(id,ev)
+
+	for i in 4:
+		var stick=InputEventJoypadMotion.new()
+		stick.axis=JOY_AXIS_LEFT_X if i<2 else JOY_AXIS_LEFT_Y
+		stick.axis_value=-1. if i%2==0 else 1.
+		InputMap.action_add_event(["left","right","forward","back"][i],stick)
+	for id in ["jump","sprint"]:
+		var button=InputEventJoypadButton.new()
+		button.button_index=JOY_BUTTON_A if id=="jump" else JOY_BUTTON_LEFT_SHOULDER
+		InputMap.action_add_event(id,button)
 
 func key(id):
 	return OS.get_keycode_string(keys[id]).to_upper()

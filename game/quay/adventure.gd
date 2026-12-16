@@ -236,6 +236,7 @@ func action(key):
 				s.supply[3]+=2
 				s.crafts+=1
 				progress()
+				if s.lesson==7:g.show_menu("play")
 				feedback(g.here(),t("Two boards ready","שני לוחות מוכנים"),.84)
 		"engine_prism":
 			if not s.treads and payment([0,2,0,1,1]):
@@ -252,6 +253,7 @@ func action(key):
 				s.isle=not s.isle
 				g.player.position=Vector3(165,.06,-117.4) if s.isle else D.DOCK+Vector3.UP*.06
 				g.player.velocity=Vector3.ZERO
+				g.player.reset_physics_interpolation()
 				g.camera.reset(0. if s.isle else PI/2)
 				g.show_menu("play")
 				feedback(g.here(),t("Echo Isle • The old signal","אי ההד • האות הישן") if s.isle else t("Back at South Quay","חזרה לרציף דרום"))
