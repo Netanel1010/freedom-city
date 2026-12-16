@@ -1,5 +1,9 @@
 # Release history
 
+## 0.4.3 • Code and artwork licensing
+- Released the original code under GPL-3.0-only and documented separate terms for standalone artwork and branding.
+- Included matching source in both distributions and added a GitHub licence detection check.
+
 ## 0.4.2 • Godot 4.7
 - Upgraded the Windows and single-thread Web builds to Godot 4.7.2. Kept GodotPhysics3D and the existing 0.4 save directory.
 - Updated the engine notices, verified template hashes and separate versioned tool directories for both GitHub Actions workflows.

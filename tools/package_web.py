@@ -3,6 +3,7 @@ from pathlib import Path
 from hashlib import sha256
 import gzip, shutil, json, sys
 from PIL import Image
+from source_bundle import SOURCE, write_source
 root=Path(__file__).resolve().parents[1]
 raw=root/'.tools/web47'
 out=root/'release/site'
@@ -37,7 +38,9 @@ for sz in [192,512]:
 cover=web/'coast.jpg'
 shutil.copyfile(cover,out/cover.name)
 write('.nojekyll','')
-assets=sorted(p.name for p in out.iterdir() if p.name not in ('sw.js','.nojekyll') and p.is_file())
+write_source(out)
+# Source is available on demand and never added to the offline game cache.
+assets=sorted(p.name for p in out.iterdir() if p.name not in ('sw.js','.nojekyll',SOURCE) and p.is_file())
 key=sha256((read('sw.js')+''.join(sha256((out/p).read_bytes()).hexdigest() for p in assets)).encode()).hexdigest()[:14]
 write('sw.js',read('sw.js').replace('__KEY__',key).replace('__ASSETS__',json.dumps(assets)))
 print('Build',key,'compressed payload',size,'static bytes',sum(p.stat().st_size for p in out.iterdir()))

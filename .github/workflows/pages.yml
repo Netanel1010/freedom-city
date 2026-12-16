@@ -13,6 +13,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  license:
+    name: Verify GitHub GPLv3 detection
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    steps:
+      - name: Check the licence GitHub detected for this commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/license?ref=$GITHUB_SHA" --jq '.license.spdx_id' || true)
+            case "$id" in
+              GPL-3.0|GPL-3.0-only)
+                echo "GitHub detected $id for $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 0 ;;
+            esac
+            if [[ $attempt != 5 ]]; then sleep 15; fi
+          done
+          echo "::error::Could not confirm GitHub GPLv3 detection. Last response was ${id:-unavailable}."
+          exit 1
+
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04

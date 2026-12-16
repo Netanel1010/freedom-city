@@ -14,6 +14,8 @@ function locale(){
  $('out').textContent=t('Export save','ייצוא שמירה');
  $('in').textContent=t('Import save','ייבוא שמירה');
  $('how').textContent=$('guide').textContent=t('Controls','מקשים');
+ $('source').textContent=t('Source','קוד מקור');
+ $('art').textContent=t('Assets','נכסים');
  $('focus').textContent=t('Click to look around','לחיצה להפעלת המצלמה');
  $('meta').textContent=t('3D adventure   /   Single player   /   Keyboard + mouse','הרפתקה בתלת־ממד   /   שחקן יחיד   /   מקלדת ועכבר');
  $('list').replaceChildren();

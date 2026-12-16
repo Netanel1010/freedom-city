@@ -10,7 +10,8 @@ import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from verify_notices import ROOT, notice_bytes, verify
+from source_bundle import ROOT, SOURCE, source_bytes, write_source
+from verify_notices import notice_bytes, verify
 
 
 TOOLS = ROOT / ".tools/4.7.2"
@@ -19,7 +20,7 @@ TEMPLATE = TOOLS / "windows_release_x86_64.exe"
 ICON = ROOT / "web/Freedom City.ico"
 EXE = "Freedom City.exe"
 NOTICES = ("LICENSE", "ASSET_LICENSES.md", "licenses/GODOT_NOTICES.txt", "game/ui/Heebo-OFL.txt")
-FILES = (EXE, ICON.name, "START_HERE.txt", *(Path(f).name for f in NOTICES))
+FILES = (EXE, ICON.name, "START_HERE.txt", SOURCE, *(Path(f).name for f in NOTICES))
 
 
 def version_for(tag):
@@ -81,19 +82,16 @@ def build(work, version):
     stamp_template(template)
 
     config = game / "project.godot"
-    text = config.read_text(encoding="utf-8")
-    current = re.search(r'^config/version="([^"]+)"$', text, re.MULTILINE)
-    if not current:
+    config.write_bytes(source_bytes(config, version))
+    if f'config/version="{version}"' not in config.read_text(encoding="utf-8").splitlines():
         raise ValueError("Missing Godot project version")
-    config.write_text(text.replace(current[0], f'config/version="{version}"'), encoding="utf-8")
     bundle = work / "bundle"
     bundle.mkdir()
     for source in NOTICES:
         (bundle / Path(source).name).write_bytes(notice_bytes(source, version))
     shutil.copyfile(ICON, bundle / ICON.name)
-    guide = (ROOT / "docs/START_HERE.txt").read_text(encoding="utf-8")
-    guide = re.sub(r"[0-9]+\.[0-9]+\.[0-9]+[^\s]*", version, guide, count=1)
-    (bundle / "START_HERE.txt").write_text(guide, encoding="utf-8")
+    (bundle / "START_HERE.txt").write_bytes(source_bytes(ROOT / "docs/START_HERE.txt", version))
+    write_source(bundle, version)
     verify(bundle, version)
 
     env = dict(os.environ, APPDATA=str(work), LOCALAPPDATA=str(work))

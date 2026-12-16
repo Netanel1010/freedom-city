@@ -1,4 +1,4 @@
-FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.2
+FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.3
 Windows x64 • גרסת ניסוי • משחק יחיד ללא צורך בחיבור לרשת
 
 חלצו את התיקייה והפעילו את Freedom City.exe. השמירות משותפות לגרסאות 0.4 במחשב.
@@ -21,5 +21,8 @@ F3  FPS     F4  נתונים / frame statistics     Esc  שמירה והגדרו
 
 Saves     %APPDATA%\FreedomCity-04
 Use Esc > Save game > Export save or Esc > Load game > Import save for browser transfers.
-Read LICENSE, GODOT_NOTICES.txt, Heebo-OFL.txt and ASSET_LICENSES.md for terms.
+קוד המשחק זמין ברישיון GPLv3 בלבד. תנאי האיורים והסמלים מפורטים בנפרד בקובץ ASSET_LICENSES.md.
+Copyright © 2026 Netanel1010. Code under GPL-3.0-only, without warranty. See LICENSE.
+Matching project source and build instructions are in Freedom-City-Source.zip.
+See ASSET_LICENSES.md for separate artwork terms, GODOT_NOTICES.txt and Heebo-OFL.txt for third-party notices.
 Keep the included notices with this unsigned experimental build.

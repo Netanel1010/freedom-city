@@ -1,4 +1,4 @@
-# Launch, host and rebuild • 0.4.2
+# Launch, host and rebuild • 0.4.3
 
 ## בדיקה מקומית
 
@@ -11,6 +11,8 @@ python -m http.server 8064 --bind 127.0.0.1
 הכתובת המקומית עובדת במחשב שמפעיל את השרת. כדי לשלוח קישור לחברים, הפעילו פעם אחת את הפרסום האוטומטי.
 
 ## GitHub Pages
+
+לאחר דחיפה ל־`main`, פתחו את **Actions → Build and publish Freedom City → Verify GitHub GPLv3 detection**. הבדיקה קוראת את סיווג הרישיון של GitHub עבור אותו commit. היא פועלת בנפרד מהפרסום.
 
 1. במאגר פתחו **Settings → Pages → Build and deployment**. בשדה **Source** בחרו **GitHub Actions**. קובץ התהליך כבר כלול בפרויקט. אין צורך ליצור תבנית נוספת או ענף נפרד.
 2. העלו את השינויים בפקודה `git push origin main`. ודאו שהקובץ `.github/workflows/pages.yml` כלול ב־commit.
@@ -31,11 +33,11 @@ To repeat the browser check after packaging, install Python Playwright 1.65.2 in
 git switch main
 git push origin main
 git log -1 --oneline
-git tag -a v0.4.2 -m "Freedom City 0.4.2"
-git push origin refs/tags/v0.4.2
+git tag -a v0.4.3 -m "Freedom City 0.4.3"
+git push origin refs/tags/v0.4.3
 ```
 
-עקבו ב־**Actions → Publish Windows release**. בסיום יופיעו ב־**Releases** קובץ ZIP למחשב וקובץ SHA256SUMS.txt. חלצו את החבילה כולה והפעילו את Freedom City.exe. תג כמו `v0.4.2-beta.1` יפרסם גרסת ניסיון. גם גרסת ניסיון תהיה גלויה למי שיש לו גישה למאגר.
+עקבו ב־**Actions → Publish Windows release**. בסיום יופיעו ב־**Releases** קובץ ZIP למחשב וקובץ SHA256SUMS.txt. חלצו את החבילה כולה והפעילו את Freedom City.exe. תג כמו `v0.4.3-beta.1` יפרסם גרסת ניסיון. גם גרסת ניסיון תהיה גלויה למי שיש לו גישה למאגר.
 
 Push one new tag at a time. Use a unique version for each release. GitHub [limits push events for multiple tags](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). The workflow ignores deleted and moved tags. Tags matching `vMAJOR.MINOR.PATCH` or `MAJOR.MINOR.PATCH` create regular releases. All other tags create prereleases, with filesystem-safe identifiers for unusual names. The tagged commit determines the game content. The displayed version is stamped into a build copy only. The workflow leaves the source branch and the website unchanged.
 
@@ -43,7 +45,7 @@ The Windows runner verifies the official Godot 4.7.2 editor and export template,
 
 ## Manual distribution to other hosts
 
-**Use the contents of Freedom-City-0.4.2-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
+**Use the contents of Freedom-City-0.4.3-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
 
 | Destination | Manual publication |
 |---|---|
@@ -73,15 +75,19 @@ New-Item -ItemType Directory -Force .tools/web47
 & $godot --headless --path game --import
 & $godot --headless --path game --export-release Web "../.tools/web47/index.html"
 python tools/package_web.py
-$env:GITHUB_REF_NAME = 'v0.4.2'
+$env:GITHUB_REF_NAME = 'v0.4.3'
 python tools/windows_release.py
-Expand-Archive release/tagged/Freedom-City-0.4.2-Windows-x64.zip release/windows-0.4.2
-python tools/verify_notices.py release/site release/windows-0.4.2
+Expand-Archive release/tagged/Freedom-City-0.4.3-Windows-x64.zip release/windows-0.4.3
+python tools/verify_notices.py release/site release/windows-0.4.3
 python tools/release.py
 python tools/serve.py
 ```
 
-The Web packager checks the engine loader before adapting it to compressed assets. Only distribute the packaged site. The Windows ZIP includes the icon, guide and notices. The local packager refuses to overwrite existing archives. Keep the previous version when testing updates.
+The Web packager checks the engine loader before adapting it to compressed assets. The Windows ZIP includes the icon, guide and notices. The local packager refuses to overwrite existing archives. Keep the previous version when testing updates.
+
+## Source and artwork
+
+Keep `Freedom-City-Source.zip` alongside the executable or at the site root. The launcher's Controls dialog links to this file on demand. Official packages include matching source, build scripts, notices and build inputs. The standalone source release also includes documentation screenshots. The original code uses GPL-3.0-only. Review [separate artwork terms](../ASSET_LICENSES.md) before publishing your own build. Replace reserved images and branding unless you have permission. When packaging from a checkout, stage reviewed new source files first. The packager rejects untracked source candidates.
 
 ## Automated tests
 

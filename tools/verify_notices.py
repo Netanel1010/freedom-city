@@ -1,15 +1,16 @@
 """Reject missing or altered project and third-party notices before publishing."""
+from hashlib import sha256
 from pathlib import Path
-import re
 import sys
+from source_bundle import ROOT, source_bytes, verify_source
 
-ROOT = Path(__file__).resolve().parents[1]
+GPL3_SHA256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
 
 
 def notice_bytes(source, version=None):
-    data = (ROOT / source).read_bytes()
-    if version and source == "ASSET_LICENSES.md":
-        return re.sub(rb"(?m)^Release [^\s]+", b"Release " + version.encode("ascii"), data, count=1)
+    data = source_bytes(ROOT / source, version)
+    if source == "LICENSE" and sha256(data.replace(b"\r\n", b"\n")).hexdigest() != GPL3_SHA256:
+        raise ValueError("Expected the unmodified GNU GPL version 3 in LICENSE")
     return data
 
 
@@ -24,7 +25,8 @@ def verify(folder, version=None):
         expected = notice_bytes(source, version)
         if not expected.strip() or (folder / name).read_bytes() != expected:
             raise ValueError(f"Licence check failed for {folder / name}")
-    print(f"Verified all four notices in {folder.name}")
+    verify_source(folder, version)
+    print(f"Verified all four notices and the matching source archive in {folder.name}")
 
 
 if __name__ == "__main__":
