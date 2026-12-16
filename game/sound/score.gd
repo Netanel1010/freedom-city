@@ -119,24 +119,27 @@ func play(id,pitch=1.):
 	a.volume_db=linear_to_db(maxf(.0001,cfg.effects*(.18 if id=="step" else .29 if id=="select" else .41)))
 	a.play()
 
+var crossfade=1.
 func fade_to(a,level,rate):
-	a.volume_linear=lerpf(a.volume_linear,maxf(.00001,level),rate)
+	# Evening already fades in over 625 ms. Keep that independent of weather smoothing.
+	layers[a]=lerpf(layers.get(a,0.),level,rate)
+	a.volume_linear=maxf(.00001,layers[a]*crossfade)
 
 func mix(dt,driving,speed,inside,menu,wet,shore,stereo=false,quiet=0.):
 	AudioServer.set_bus_volume_linear(0,clampf(cfg.master,0.,1.))
 	swell+=dt
 	var smooth=1.-exp(-dt*2.35)
-	var level=1.-quiet
+	crossfade=1.-quiet
 	music.pitch_scale=.84 if stereo else 1.
-	var rain=cfg.weather*wet*level
+	var rain=cfg.weather*wet
 	fade_to(rainfall,rain*(.104 if inside else .245-.04*shore),smooth)
 	fade_to(drops,rain*(.041 if inside else .19+.14*wet),smooth)
 	drops.pitch_scale=lerpf(drops.pitch_scale,.62 if inside else 1.-.12*shore,smooth)
-	fade_to(music,cfg.music*level*(.78 if stereo else .54 if menu else .35),smooth)
-	fade_to(air,cfg.ambient*level*(.045 if inside else .22),smooth)
+	fade_to(music,cfg.music*(.78 if stereo else .54 if menu else .35),smooth)
+	fade_to(air,cfg.ambient*(.045 if inside else .22),smooth)
 	var tide=.61+.14*sin(swell*.83)+.07*sin(swell*1.39)
-	fade_to(sea,cfg.ambient*level*(0. if inside else tide),smooth)
-	fade_to(engine,cfg.vehicles*level*(.205 if driving else 0.),1.-exp(-dt*8.))
+	fade_to(sea,cfg.ambient*(0. if inside else tide),smooth)
+	fade_to(engine,cfg.vehicles*(.205 if driving else 0.),1.-exp(-dt*8.))
 	engine.pitch_scale=lerpf(engine.pitch_scale,.82+minf(2.1,absf(speed)*.078),1.-exp(-dt*6.))
 
 func silence():
