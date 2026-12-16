@@ -45,19 +45,14 @@ func take_save(args):
 	if raw.length()>1048576 or g.mode not in ["pause","play","title","load"]:
 		api.message("Return to the city or pause first","צריך לחזור לעיר או לתפריט ההשהיה")
 		return
-	var data=g.disk.decode(raw)
-	if data==null:
+	var slot=g.disk.import_save(g.disk.decode(raw))
+	if slot==-1:
 		api.message("Invalid or damaged save","קובץ שמירה פגום או לא מתאים")
 		return
-	var slot=0
-	for i in [1,2,3]:
-		if not FileAccess.file_exists(g.disk.file(i)) and not g.disk.read(i):
-			slot=i
-			break
 	if slot==0:
 		api.message("All manual slots are in use. No changes made.","כל השמירות הידניות תפוסות. לא בוצע שינוי.")
 		return
-	if not g.disk.write(slot,data):
+	if slot<0:
 		api.message("Import failed","הייבוא נכשל")
 		return
 	g.show_menu("load")

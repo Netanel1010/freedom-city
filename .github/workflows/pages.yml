@@ -1,0 +1,104 @@
+name: Build and publish Freedom City
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# Serialize releases and keep the newest waiting push.
+concurrency:
+  group: freedom-city-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      GODOT: Godot_v4.5.1-stable
+      RELEASE: https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Restore Godot editor archive and single-thread Web template
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .tools/editor.zip
+            .tools/web_nothreads_release.zip
+          key: godot-linux-x64-${{ env.GODOT }}-web-v1
+
+      - name: Download and verify Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tools/port04
+          cd .tools
+          if [[ ! -f editor.zip ]]; then
+            curl -fsSL --retry 3 "$RELEASE/${GODOT}_linux.x86_64.zip" -o editor.zip
+          fi
+          echo '5bccbed65a94b82c7c319fdb15719ee8113a6e503976cc54e16f1c61fe95f3d74e5e40b8449b5bb89ff7f424574c20af01a4f5ef08b389e4dc338b245185b0b9  editor.zip' | sha512sum -c -
+          if [[ ! -f web_nothreads_release.zip ]]; then
+            curl -fsSL --retry 3 "$RELEASE/${GODOT}_export_templates.tpz" -o templates.tpz
+            echo '8a65c73541184fbcf1a7afedb37c9c15ed0f3babdaafe36ff47ccc515548ac84bc7563ba5b94c253e6085b121ac608b7e03d35dfc0b2c8c690a646a8755b57e5  templates.tpz' | sha512sum -c -
+            unzip -p templates.tpz 'templates/web_nothreads_release.zip' > web_nothreads_release.zip
+          fi
+          echo '7f6c5efc9952f6f02509adfb92298161c0152a1f6a81c0bf9b9f4f913676e9c8  web_nothreads_release.zip' | sha256sum -c -
+          unzip -q editor.zip "${GODOT}_linux.x86_64"
+          chmod +x "${GODOT}_linux.x86_64"
+          echo "EDITOR_BIN=$PWD/${GODOT}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Import resources and run game tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$EDITOR_BIN" --headless --path game --import
+          for suite in base adventure; do
+            timeout 120 "$EDITOR_BIN" --headless --path game --fixed-fps 60 --quit-after 6000 \
+              -- --qa "--$suite" "--out=$PWD/.tools/port04" 2>&1 | tee ".tools/$suite.log"
+            grep -Eq '^RESULT [1-9][0-9]* passed / 0 failed' ".tools/$suite.log"
+          done
+
+      - name: Export Web and package the site
+        run: |
+          "$EDITOR_BIN" --headless --path game --export-release Web "$PWD/.tools/port04/index.html"
+          python -m pip install --disable-pip-version-check Pillow==12.3.0 playwright==1.65.2
+          python tools/package_web.py
+          python tools/verify_notices.py release/site
+
+      - name: Launch and verify the packaged game in Chromium
+        run: |
+          python -m playwright install --only-shell chromium
+          python tools/smoke_pages.py
+
+      - name: Upload only the tested website
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: release/site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

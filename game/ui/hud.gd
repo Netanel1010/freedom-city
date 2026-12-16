@@ -171,7 +171,7 @@ func title_screen():
 	for row in g.menus.options:
 		item(row,x,k,440,49,true)
 		k+=57
-	label("FC   /   04      •      WEB     0.4" if g.web.WEB else "FC   /   04      •      WINDOWS     0.4",x,h-41,15,DIM)
+	label(("FC   /   WEB     " if g.web.WEB else "FC   /   WINDOWS     ")+str(ProjectSettings.get_setting("application/config/version")),x,h-41,15,DIM)
 	rect(w-358,h-92,308,49,SHADE,9)
 	draw_circle(Vector2(w-331,h-67),6,MINT)
 	label(t("SOUTH QUAY     /     16:54","רציף דרום     /     16:54"),w-186,h-69,19,PAPER,.5)

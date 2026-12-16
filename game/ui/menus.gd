@@ -77,6 +77,7 @@ func build():
 			add("free",t("Free Life","חיים חופשיים"),t("Rules","כללי משחק"))
 			if not g.slots.is_empty(): add("load",t("Load game","טעינת משחק"))
 			add("settings",t("Settings","הגדרות"))
+			if not g.web.WEB and g.slots.is_empty(): add("import_file",t("Import save","ייבוא שמירה"),"JSON")
 			add("quit",t("Return to website","חזרה לאתר") if g.web.WEB else t("Exit to desktop","יציאה לשולחן העבודה"))
 		"confirm":
 			title=t("A new life","התחלה חדשה")
@@ -107,6 +108,9 @@ func build():
 					var d=g.slots[n]
 					value=t("Day %d   %s   $%d","יום %d   %s   $%d")%[d.day,g.life.current_time(d),d.cash]
 				add(id+"_"+str(n),label,value)
+			if not g.web.WEB:
+				if id=="load": add("import_file",t("Import save","ייבוא שמירה"),"JSON")
+				else: add("export_file",t("Export save","ייצוא שמירה"),"JSON")
 			if options.is_empty(): subtitle=t("No readable saves","אין שמירות תקינות")
 		"settings":
 			title=t("Settings","הגדרות")

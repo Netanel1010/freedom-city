@@ -1,5 +1,10 @@
 # Release history
 
+## 0.4.1 • Save transfer and publishing
+- Added Windows JSON import and export compatible with browser saves. Import preserves occupied slots and backups.
+- Added automatic builds, game tests, Chromium verification and Pages deployment from main.
+- Added the project licence and checks for the Godot and Heebo notices in distributions.
+
 ## 0.4.0 • Experimental • Echo Isle
 - Added an island, ferry restoration, four friendly creatures, gathering, seven build plans, crops and prism upgrades.
 - Added per-life Free Life rules, a field journal, revised movement, very low graphics tiers and F4 statistics.

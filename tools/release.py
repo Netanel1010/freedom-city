@@ -2,9 +2,10 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from hashlib import sha256
+from verify_notices import verify
 base=Path(__file__).resolve().parents[1]
 dist=base/'release'
-version='0.4.0'
+version='0.4.1'
 win=dist/('windows-'+version)
 site=dist/'site'
 dest=dist/('SHA256SUMS-'+version+'.txt')
@@ -27,7 +28,11 @@ def pack(key,folder,files):
 web_files='index.html .nojekyll coast.css coast.jpg index.js launch.js sw.js engine.bin city.bin icon.png fc192.png fc512.png manifest.webmanifest index.audio.worklet.js index.audio.position.worklet.js Heebo.ttf Heebo-OFL.txt GODOT_NOTICES.txt ASSET_LICENSES.md'.split()
 windows_files=['Freedom City.exe','Freedom City.ico','START_HERE.txt','ASSET_LICENSES.md','GODOT_NOTICES.txt','Heebo-OFL.txt']
 sources=[base/n for n in ['README.md','.gitignore','.gitattributes','CHANGELOG.md','CONTRIBUTING.md','ASSET_LICENSES.md','Play-Web.cmd','licenses/GODOT_NOTICES.txt','docs/ECHO.md','docs/WEB.md','docs/QA04.md','docs/START_HERE.txt']]
+web_files.append('LICENSE.txt')
+windows_files.append('LICENSE')
+sources.append(base/'LICENSE')
 sources.extend(f for f in (base/'game').rglob('*') if f.is_file() and '.godot' not in f.parts and (f.suffix in ['.gd','.gdshader','.uid','.tscn','.svg','.import','.ttf','.txt','.godot'] or f==base/'game/export_presets.cfg'))
+sources.append(base/'.github/workflows/pages.yml')
 sources.extend((base/'tools').glob('*.py'))
 sources.extend(f for f in (base/'web').iterdir() if f.suffix in {'.html','.css','.js','.ico','.jpg','.webmanifest'})
 sources.extend(f for f in (base/'docs/echo').iterdir() if f.suffix in {'.txt','.png'})
@@ -35,6 +40,8 @@ for f in sources:
     if f.suffix not in ['.ico','.jpg','.ttf','.png']:
         text=f.read_text(encoding='utf-8').lower()
         assert not any(('c:'+sep) in text for sep in ['/',chr(92)]),f
+verify(site)
+verify(win)
 pack('Web',site,[site/f for f in web_files])
 pack('Windows-x64',win,[win/f for f in windows_files])
 pack('Source',base,sources)

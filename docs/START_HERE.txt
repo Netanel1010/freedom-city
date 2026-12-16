@@ -1,7 +1,8 @@
-FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.0
+FREEDOM CITY    /    SOUTH QUAY    /    ECHO ISLE    0.4.1
 Windows x64 • גרסת ניסוי • משחק יחיד ללא צורך בחיבור לרשת
 
-חלצו את התיקייה והפעילו את Freedom City.exe. השמירות נפרדות מהגרסה הישנה.
+חלצו את התיקייה והפעילו את Freedom City.exe. השמירות משותפות לגרסאות 0.4 במחשב.
+להעברה לדפדפן לחצו Esc ואז שמירת משחק ← ייצוא שמירה. להעברה מהדפדפן בחרו טעינת משחק ← ייבוא שמירה.
 בחרו ״חיים חופשיים״ בתפריט כדי לקבוע את הקצב, מזג האוויר, הצרכים ורמת האתגר.
 לכו ישר מהבית. אספו עצים, אבנים ופירות עם E. תנו פרי לפיפ.
 פתחו סדנה עם B וצרו לוחות פעמיים. לכו לחצר השמש ובנו קן.
@@ -19,4 +20,6 @@ J  פסטיבל / festival     M  מפה / map     Tab  תיק / bag     P  חי
 F3  FPS     F4  נתונים / frame statistics     Esc  שמירה והגדרות / save and settings
 
 Saves     %APPDATA%\FreedomCity-04
+Use Esc > Save game > Export save or Esc > Load game > Import save for browser transfers.
+Read LICENSE, GODOT_NOTICES.txt, Heebo-OFL.txt and ASSET_LICENSES.md for terms.
 Keep the included notices with this unsigned experimental build.

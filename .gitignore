@@ -51,6 +51,7 @@ options.cfg
 /game/moments/
 
 # Local editor state and OS metadata
+/AGENTS.md
 /.codex/
 .vscode/
 .idea/

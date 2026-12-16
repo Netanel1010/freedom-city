@@ -1,6 +1,6 @@
 # FREEDOM CITY • South Quay
 
-**0.4.0 experimental · Echo Isle**  
+**0.4.1 experimental · Echo Isle**
 An offline single-player 3D life game in English and Hebrew. Meet Pip, build a home for a creature at Sunyard, bring a disused ferry back to life and find the signal across the bay. The neighbourhood also has work, a market, apartments, vehicles, festival challenges and Parallel Lives.
 
 ![The neighbourhood in the browser](docs/echo/pip.png)
@@ -42,13 +42,14 @@ R and Z are fixed construction shortcuts. Avoid assigning them to other actions.
 
 ## Save safety
 
-Windows writes to `%APPDATA%\FreedomCity-04`. The previous release uses a different directory. To migrate, close the game, keep your old files and **copy** a previous quay_N.json into a free numbered slot under the new folder. Keep the original. Web imports and exports the same JSON via pause. Never publish saves. There is no cloud sync. Let the game finish saving before closing the tab.
+Windows 0.4.1 shares `%APPDATA%\FreedomCity-04` with 0.4.0. Older 0.3 saves stay separate. Use **Esc → Save game → Export save** to write a new JSON and **Esc → Load game → Import save** to transfer a browser save into a free slot. Select the imported slot to play it. Web imports and exports the same JSON via pause. Never publish saves. There is no cloud sync. Let the game finish saving before closing the tab.
 
 ## Project guide
 
+* [Automatic GitHub Pages deployment from main](docs/WEB.md#github-pages)
 * [Static hosting and build instructions](docs/WEB.md)
 * [Architecture, graphics presets, limitations and roadmap](docs/ECHO.md)
 * [Test results, hardware, performance and playtest checklist](docs/QA04.md)
 * [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](ASSET_LICENSES.md)
 
-The owner has not granted a public source licence. Third-party terms remain in [Godot notices](licenses/GODOT_NOTICES.txt) and [the Heebo licence](game/ui/Heebo-OFL.txt).
+The [proprietary project licence](LICENSE) covers original materials. Third-party terms remain in [Godot notices](licenses/GODOT_NOTICES.txt) and [the Heebo licence](game/ui/Heebo-OFL.txt).

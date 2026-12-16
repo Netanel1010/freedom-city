@@ -29,6 +29,7 @@ for p in ['index.audio.worklet.js','index.audio.position.worklet.js']:
 for p in ['Heebo.ttf','Heebo-OFL.txt']:
     shutil.copyfile(root/'game/ui'/p,out/p)
 shutil.copyfile(root/'ASSET_LICENSES.md',out/'ASSET_LICENSES.md')
+shutil.copyfile(root/'LICENSE',out/'LICENSE.txt')
 shutil.copyfile(root/'licenses/GODOT_NOTICES.txt',out/'GODOT_NOTICES.txt')
 shutil.copyfile(raw/'index.icon.png',out/'icon.png')
 for sz in [192,512]:

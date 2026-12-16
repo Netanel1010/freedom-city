@@ -40,6 +40,26 @@ func read(slot):
 			return save
 	return null
 
+func import_save(data):
+	if data==null: return -1
+	for slot in [1,2,3]:
+		var path=file(slot)
+		if FileAccess.file_exists(path) or FileAccess.file_exists(path+".bak") or FileAccess.file_exists(path+".tmp"):
+			continue
+		return slot if write(slot,data) else -2
+	return 0
+
+func export_copy(path):
+	if path.get_extension().to_lower()!="json" or FileAccess.file_exists(path): return false
+	var source=file(0)
+	if parse(source)==null: return false
+	var out=FileAccess.open(path,FileAccess.WRITE)
+	if not out: return false
+	var bytes=FileAccess.get_file_as_bytes(source)
+	out.store_buffer(bytes)
+	out.close()
+	return bytes.size()>0 and FileAccess.get_file_as_bytes(path)==bytes
+
 func write(slot,save):
 	var path=file(slot)
 	var payload=JSON.stringify(save,"",true,true)

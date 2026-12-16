@@ -1,6 +1,8 @@
 # FREEDOM CITY · Asset register
 
-Release 0.4.0 • South Quay / Echo Isle
+Release 0.4.1 • South Quay / Echo Isle
+
+Original project materials are covered by the proprietary notice in LICENSE (LICENSE.txt on the website). Third-party components retain their own terms.
 
 | Work | Source and creator | Licence and attribution | Distribution and commercial notes |
 |---|---|---|---|

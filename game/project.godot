@@ -4,7 +4,7 @@ config_version=5
 [application]
 config/name="Freedom City"
 config/icon="res://freedom-city.svg"
-config/version="0.4.0"
+config/version="0.4.1"
 config/features=PackedStringArray("4.5", "Forward Plus")
 run/main_scene="res://main.tscn"
 config/use_custom_user_dir=true

@@ -101,3 +101,24 @@ func run(q,g):
 	await q.wait_ticks(140)
 	q.check(g.monitor.summary!="","statistics window")
 	await q.shot("stats")
+	var previous=g.disk.folder
+	g.disk.folder=previous+"transfer-"+str(Time.get_ticks_usec())+"/"
+	DirAccess.make_dir_recursive_absolute(g.disk.folder)
+	var path=g.disk.folder+"Freedom-City-test.json"
+	g.show_menu("save")
+	g.menus.build()
+	q.check(g.menus.options.any(func(row): return row[0]=="export_file"),"desktop export button")
+	g.transfer_selected(true,[path],0,true)
+	q.check(g.disk.parse(path)!=null and not g.disk.export_copy(path),"export JSON and protect existing file")
+	q.check(g.disk.import_save(g.disk.decode("{}"))==-1,"invalid JSON refused")
+	g.show_menu("load")
+	g.menus.build()
+	q.check(g.menus.options.any(func(row): return row[0]=="import_file"),"desktop import button")
+	g.transfer_selected(true,[path],0,false)
+	q.check(g.slots.has(1) and g.load_game(1) and g.s.treads and g.s.built.size()==2 and g.life.paths.size()==2,"import and restore both lives")
+	var data=g.disk.parse(path)
+	q.check(g.disk.import_save(data)==2 and g.disk.import_save(data)==3 and g.disk.import_save(data)==0,"fill empty slots only")
+	if FileAccess.file_exists(q.output+"/browser-save.json"):
+		var browser=g.disk.parse(q.output+"/browser-save.json")
+		q.check(browser!=null and browser.paths[browser.active].built.size()==1,"read browser export with nest")
+	g.disk.folder=previous

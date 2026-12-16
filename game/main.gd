@@ -12,6 +12,7 @@ var input=preload("res://core/controls.gd").new()
 var life=preload("res://core/life.gd").new()
 var story=preload("res://core/missions.gd").new()
 var disk=preload("res://core/storage.gd").new()
+var file_dialog_open=false
 var audio=preload("res://sound/score.gd").new()
 var fest=preload("res://festival/festival.gd").new()
 var dusk=preload("res://dusk/evening.gd").new()
@@ -218,6 +219,7 @@ func close_game():
 	get_tree().quit()
 
 func _input(ev):
+	if file_dialog_open: return
 	if web.WEB and web.input(ev): return
 	if mode=="play" and ev is InputEventKey and ev.pressed and not ev.echo:
 		if ev.physical_keycode==KEY_Z and not car.driving:
@@ -467,7 +469,41 @@ func _process(dt):
 	dusk.home_song(dt,playing and s.inside and fest.music_time>0. and mode=="play")
 	hud.queue_redraw()
 
+func transfer_save(exporting):
+	if web.WEB or file_dialog_open or (exporting and not playing): return
+	var title=t("Export save","ייצוא שמירה") if exporting else t("Import save","ייבוא שמירה")
+	var kind=DisplayServer.FILE_DIALOG_MODE_SAVE_FILE if exporting else DisplayServer.FILE_DIALOG_MODE_OPEN_FILE
+	var name_hint="Freedom-City-"+str(int(Time.get_unix_time_from_system()))+".json" if exporting else ""
+	file_dialog_open=true
+	var err=DisplayServer.file_dialog_show(title,"",name_hint,false,kind,PackedStringArray(["*.json;Freedom City"]),transfer_selected.bind(exporting))
+	if err!=OK:
+		file_dialog_open=false
+		toast(t("Could not open file picker","לא ניתן לפתוח את חלון הקבצים"))
+
+func transfer_selected(ok,paths,_filter,exporting):
+	file_dialog_open=false
+	if not ok or paths.is_empty(): return
+	var path=str(paths[0])
+	if exporting:
+		if path.get_extension()=="": path+=".json"
+		if FileAccess.file_exists(path):
+			toast(t("Choose a new name. Existing file kept.","בחרו שם אחר. הקובץ הקיים נשמר."))
+			return
+		if not save(): return
+		toast(t("Save exported","השמירה יוצאה") if disk.export_copy(path) else t("Export failed","הייצוא נכשל"))
+		return
+	var slot=disk.import_save(disk.parse(path))
+	if slot>0:
+		show_menu("load")
+		toast(t("Imported to slot %d","השמירה יובאה למקום %d")%slot)
+	elif slot==0: toast(t("No free slots. Existing saves kept.","אין מקום פנוי. השמירות הקיימות נשמרו."))
+	elif slot==-1: toast(t("Invalid or damaged save","קובץ שמירה פגום או לא מתאים"))
+	else: toast(t("Import failed","הייבוא נכשל"))
+
 func choose(id):
+	if id in ["import_file","export_file"]:
+		transfer_save(id=="export_file")
+		return
 	if id=="dusk" or mode=="evening":
 		dusk.action(id)
 		return

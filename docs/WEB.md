@@ -1,4 +1,4 @@
-# Launch, host and rebuild • 0.4.0
+# Launch, host and rebuild • 0.4.1
 
 ## בדיקה מקומית
 
@@ -8,15 +8,27 @@
 python -m http.server 8064 --bind 127.0.0.1
 ```
 
-הכתובת המקומית עובדת במחשב שמפעיל את השרת. כדי לשלוח קישור לחברים צריך לפרסם את האתר. בחרו מאגר ייעודי והעלו אליו רק את תוכן חבילת האתר, כך ש־index.html נמצא בשורש. תחת Settings → Pages בחרו Deploy from a branch, את הענף שהעליתם אליו ואת ‎/(root)‎, ושמרו. אחרי סיום הפרסום, פתחו את הקישור שמוצג באזור Pages ונסו אותו גם מחלון פרטי. אל תעלו קובצי שמירה, את תיקיית הפיתוח או את גרסת Windows לאתר.
+הכתובת המקומית עובדת במחשב שמפעיל את השרת. כדי לשלוח קישור לחברים, הפעילו פעם אחת את הפרסום האוטומטי.
 
-## Distribution
+## GitHub Pages
 
-**Use the contents of Freedom-City-0.4.0-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
+1. במאגר פתחו **Settings → Pages → Build and deployment**. בשדה **Source** בחרו **GitHub Actions**. קובץ התהליך כבר כלול בפרויקט. אין צורך ליצור תבנית נוספת או ענף נפרד.
+2. העלו את השינויים בפקודה `git push origin main`. ודאו שהקובץ `.github/workflows/pages.yml` כלול ב־commit.
+3. פתחו **Actions → Build and publish Freedom City** ועקבו אחרי השלבים **build** ו־**deploy**. לאחר ההצלחה פתחו את הקישור שמופיע תחת **deploy** ונסו לשחק לפני ששולחים אותו.
+4. עדכונים שיגיעו ל־`main` ייבנו אוטומטית. אם הפעלתם את Pages אחרי העלאת התהליך, בחרו **Run workflow** ובחרו `main`. אם רואים את הגרסה הישנה אחרי עדכון, סגרו את הלשוניות של המשחק ופתחו את הקישור מחדש.
+
+The [workflow](../.github/workflows/pages.yml) runs on pushes to `main` and manual launches on that branch. First enable [GitHub Actions as the Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The repository must support Pages and allow Actions. A published site can be publicly accessible. Keep secrets and personal data out of the site.
+
+The Ubuntu build checks Godot downloads against pinned hashes. The first run downloads the complete template archive, then caches only the editor archive and single-thread Web template. It imports the source, runs the base and adventure tests, exports Web, packages the game and launches Chromium under a project subpath. Only a successful build can publish `release/site`. The deploy job uses GitHub's built-in Pages and OIDC permissions. No personal access token or deployment branch is needed. Check the failed step's log if a build stops. The previous successful deployment stays available if the build fails.
+
+To repeat the browser check after packaging, install Python Playwright 1.65.2 in a development environment, run `python -m playwright install --only-shell chromium`, then `python tools/smoke_pages.py`. The check uses an isolated loopback server and browser profile.
+
+## Manual distribution to other hosts
+
+**Use the contents of Freedom-City-0.4.1-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
 
 | Destination | Manual publication |
 |---|---|
-| GitHub Pages | Put site contents at the root of a dedicated publishing branch, or in its docs directory. In repository Settings → Pages → Build and deployment choose Deploy from a branch, the branch and matching folder. Save. Use the HTTPS URL reported by Pages. For a project site keep the repository subpath and trailing slash. [Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) |
 | itch.io | Choose HTML for the project type, upload the Web ZIP with index.html at the archive root, and enable browser play. Try the fullscreen launch option. Check embedded keyboard focus, pointer lock and storage. A direct top-level host can work better for storage. |
 | Netlify | Deploy the extracted site directory as static files using manual drag and drop. No server build step. |
 | Cloudflare Pages | Direct-upload the extracted site directory. The largest file is under 10 MB. [Hosting limits](https://developers.cloudflare.com/pages/platform/limits/) |
@@ -29,7 +41,7 @@ These are preparation instructions. No remote service was configured or tested. 
 * This export uses WebGL 2, WebAssembly, Godot Compatibility, one thread and no GDExtension. No cross-origin isolation or SharedArrayBuffer is required. A future threaded export requires a compatible host and secure context with Cross-Origin-Opener-Policy set to same-origin and Cross-Origin-Embedder-Policy set to require-corp, plus compatible external assets and a new loader. See [Godot Web export](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html).
 * Use a current desktop browser with hardware acceleration, Pointer Lock, gzip DecompressionStream and JavaScript. Fullscreen and mouse capture depend on browser permissions. Embedded frames need fullscreen permission and sandbox permission allow-pointer-lock. Click the game to recapture after menus. Press Esc to release and pause. Keyboard shortcuts reserved by a browser or OS may require rebinding. No touch controller.
 * The page requests the compressed engine and pack in parallel after Play. The meter measures those two response bodies, then scene setup continues. A local service worker caches resources by content version. For offline use complete one full online launch and allow caching to finish. The manifest allows installation where offered. Some private windows, embedded frames and storage policies can disable persistence or caching. An updated service worker may wait for older tabs to close. Use separate origins for independent games. Avoid clearing site data without exporting saves first.
-* Play opens the latest autosave or starts a new life. Press Escape → Save for a manual slot. Wait a few seconds for storage sync. Export save downloads current progress to a JSON file. Import save validates it and proposes a free slot in Load. Three full manual slots block import. Switch host, port, origin, profile or computer by exporting first. Saves contain the two lives, not device settings or external postcard files. Use the same JSON in an empty native slot with the game closed. Browser storage is local and can be evicted.
+* Play opens the latest autosave or starts a new life. Press Escape → Save for a manual slot. Wait a few seconds for storage sync. Export save downloads current progress to a JSON file. Import save validates it and proposes a free slot in Load. Three full manual slots block import. Switch host, port, origin, profile or computer by exporting first. Saves contain the two lives, not device settings or external postcard files. In Windows choose Esc → Load game → Import save, then select the new slot. Use Esc → Save game → Export save for the reverse trip. Browser storage is local and can be evicted.
 
 ## Build from source
 
@@ -38,15 +50,15 @@ Use Godot **4.5.1 stable** and the matching official [export templates](https://
 Use Python 3.11+ with Pillow for packaging. Run in the project root, with godot resolving to the pinned editor executable. Use a fresh output folder when rebuilding for release.
 
 ```powershell
-New-Item -ItemType Directory -Force .tools/port04,release/windows-0.4.0
+New-Item -ItemType Directory -Force .tools/port04,release/windows-0.4.1
 godot --headless --path game --import
-godot --headless --path game --export-release Windows "../release/windows-0.4.0/Freedom City.exe"
+godot --headless --path game --export-release Windows "../release/windows-0.4.1/Freedom City.exe"
 godot --headless --path game --export-release Web "../.tools/port04/index.html"
 python tools/package_web.py
 python tools/serve.py
 ```
 
-The JS adaptation checks the exact loader string for this engine version and stops on unexpected changes. Ship the custom site directory, not the intermediate Godot export. Include ASSET_LICENSES.md, licenses/GODOT_NOTICES.txt, game/ui/Heebo-OFL.txt, the ICO and START_HERE.txt alongside the Windows binary. The source includes starter text in docs. Review updates to dependency notices before distribution.
+The JS adaptation checks the exact loader string for this engine version and stops on unexpected changes. Ship the custom site directory, not the intermediate Godot export. Copy LICENSE, ASSET_LICENSES.md, licenses/GODOT_NOTICES.txt, game/ui/Heebo-OFL.txt, web/Freedom City.ico and docs/START_HERE.txt alongside the Windows binary. Run `python tools/verify_notices.py release/site release/windows-0.4.1` and `python tools/release.py` from a fresh output tree. The packager refuses to overwrite existing ZIPs. The source includes starter text in docs. Review updates to dependency notices before distribution.
 
 ## Automated tests
 
