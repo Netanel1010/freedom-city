@@ -47,6 +47,7 @@ Windows 0.4.1 shares `%APPDATA%\FreedomCity-04` with 0.4.0. Older 0.3 saves stay
 ## Project guide
 
 * [Automatic GitHub Pages deployment from main](docs/WEB.md#github-pages)
+* [Automatic Windows releases from tags](docs/WEB.md#windows-releases)
 * [Static hosting and build instructions](docs/WEB.md)
 * [Architecture, graphics presets, limitations and roadmap](docs/ECHO.md)
 * [Test results, hardware, performance and playtest checklist](docs/QA04.md)

@@ -1,0 +1,107 @@
+name: Publish Windows release
+
+on:
+  push:
+    tags: ['**']
+
+permissions: {}
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Restore the Godot editor archive and Windows template
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .tools/editor-win.zip
+            .tools/windows_release_x86_64.exe
+          key: godot-win64-4.5.1-stable-v1
+
+      - name: Prepare verified Godot 4.5.1 binaries on the hosted runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/Godot_v4.5.1-stable'
+          New-Item -ItemType Directory -Force .tools | Out-Null
+          Set-Location .tools
+          function Get-GodotArchive($suffix, $file, $expected) {
+            if (!(Test-Path -LiteralPath $file)) {
+              curl.exe -fsSL --retry 3 "${url}_$suffix" -o $file
+              if ($LASTEXITCODE) { throw "Could not retrieve $file" }
+            }
+            if ((Get-FileHash -Algorithm SHA512 -LiteralPath $file).Hash -ne $expected) {
+              throw "Unexpected checksum for $file"
+            }
+          }
+          Get-GodotArchive win64.exe.zip editor-win.zip 'ab84df90ead5a888530faaabe744a27678ef7635068883900174fae37f7fc6178d033b551d88963c7dc2466580915a582bbc79aca97c19085900655761f56a27'
+          Expand-Archive -LiteralPath editor-win.zip -DestinationPath .
+          $template = 'windows_release_x86_64.exe'
+          if (!(Test-Path -LiteralPath $template)) {
+            Get-GodotArchive export_templates.tpz templates.tpz '8a65c73541184fbcf1a7afedb37c9c15ed0f3babdaafe36ff47ccc515548ac84bc7563ba5b94c253e6085b121ac608b7e03d35dfc0b2c8c690a646a8755b57e5'
+            $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path templates.tpz).Path)
+            try {
+              [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry("templates/$template"), (Join-Path $PWD $template))
+            } finally {
+              $archive.Dispose()
+            }
+          }
+          if ((Get-FileHash -LiteralPath $template).Hash -ne '78ccc576e8f8bffd7ef6ad6f36ebd72a41e609a1052225a55b3407c96ea84065') {
+            throw 'Unexpected Windows template checksum'
+          }
+
+      - name: Build, test and package the tagged game
+        run: python tools/windows_release.py
+      - name: Transfer the ZIP and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-release
+          path: release/tagged/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-release
+          path: package
+      - name: Check the transfer and publish to the existing tag
+        working-directory: package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=(Freedom-City-*-Windows-x64.zip)
+          [[ ${#files[@]} == 1 && -s "${files[0]}" && -s SHA256SUMS.txt ]]
+          sha256sum --check --strict SHA256SUMS.txt
+          flags=()
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" "${files[0]}" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" \
+            --title "Freedom City $GITHUB_REF_NAME" \
+            --notes "Windows x64 · Extract the complete ZIP and run Freedom City.exe. Keep the licence files with the game. This portable build is unsigned. Built from $GITHUB_SHA."

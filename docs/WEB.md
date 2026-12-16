@@ -23,6 +23,24 @@ The Ubuntu build checks Godot downloads against pinned hashes. The first run dow
 
 To repeat the browser check after packaging, install Python Playwright 1.65.2 in a development environment, run `python -m playwright install --only-shell chromium`, then `python tools/smoke_pages.py`. The check uses an isolated loopback server and browser profile.
 
+## Windows releases
+
+דחיפה ל־`main` מעדכנת את האתר. דחיפת תג חדש מפעילה בנייה נפרדת של גרסת Windows. ודאו שהגרסה שאתם רוצים לפרסם כוללת את [קובץ התהליך](../.github/workflows/windows-release.yml). בדקו את ה־commit הנוכחי ובחרו מספר גרסה שטרם פורסם. לדוגמה, ב־Git Bash אפשר להריץ
+
+```bash
+git switch main
+git push origin main
+git log -1 --oneline
+git tag -a v0.4.2 -m "Freedom City 0.4.2"
+git push origin refs/tags/v0.4.2
+```
+
+עקבו ב־**Actions → Publish Windows release**. בסיום יופיעו ב־**Releases** קובץ ZIP למחשב וקובץ SHA256SUMS.txt. חלצו את החבילה כולה והפעילו את Freedom City.exe. תג כמו `v0.4.2-beta.1` יפרסם גרסת ניסיון. גם גרסת ניסיון תהיה גלויה למי שיש לו גישה למאגר.
+
+Push one new tag at a time. Use a unique version for each release. GitHub [limits push events for multiple tags](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). The workflow ignores deleted and moved tags. Tags matching `vMAJOR.MINOR.PATCH` or `MAJOR.MINOR.PATCH` create regular releases. All other tags create prereleases, with filesystem-safe identifiers for unusual names. The tagged commit determines the game content. The displayed version is stamped into a build copy only. The workflow leaves the source branch and the website unchanged.
+
+The Windows runner verifies the official Godot 4.5.1 editor and export template, embeds the game icon, builds the unsigned x64 executable, checks notices, extracts the ZIP and runs five headless suites from the extracted copy. Only the separate publishing job receives write access. It verifies the checksum and uses [GitHub CLI](https://cli.github.com/manual/gh_release_create) with the built-in token. The repository must allow Actions to create releases. No personal access token is needed. If publishing fails, inspect the Actions log and check Releases for a partial draft before retrying. Existing releases are never overwritten by this workflow.
+
 ## Manual distribution to other hosts
 
 **Use the contents of Freedom-City-0.4.1-Web.zip** or the matching `release/site/` directory, including `.nojekyll`. Keep every filename and its case. No backend, accounts or API tokens. A new upload can replace a deployed build. Back up any existing site first.
