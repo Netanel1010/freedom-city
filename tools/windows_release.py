@@ -20,7 +20,7 @@ TEMPLATE = TOOLS / "windows_release_x86_64.exe"
 ICON = ROOT / "web/Freedom City.ico"
 EXE = "Freedom City.exe"
 NOTICES = ("LICENSE", "docs/ASSET_LICENSES.md", "licenses/GODOT_NOTICES.txt", "game/ui/Heebo-OFL.txt")
-FILES = (EXE, ICON.name, "START_HERE.txt", SOURCE, *(Path(f).name for f in NOTICES))
+FILES = (EXE, ICON.name, "Benchmark.cmd", "START_HERE.txt", SOURCE, *(Path(f).name for f in NOTICES))
 
 
 def version_for(tag):
@@ -90,6 +90,7 @@ def build(work, version):
     for source in NOTICES:
         (bundle / Path(source).name).write_bytes(notice_bytes(source, version))
     shutil.copyfile(ICON, bundle / ICON.name)
+    shutil.copyfile(ROOT / "Benchmark.cmd", bundle / "Benchmark.cmd")
     (bundle / "START_HERE.txt").write_bytes(source_bytes(ROOT / "docs/START_HERE.txt", version))
     write_source(bundle, version)
     verify(bundle, version)

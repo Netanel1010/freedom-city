@@ -41,7 +41,7 @@ git push origin refs/tags/v0.5.0
 
 Push one new tag at a time. Use a unique version for each release. GitHub [limits push events for multiple tags](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). The workflow ignores deleted and moved tags. Tags matching `vMAJOR.MINOR.PATCH` or `MAJOR.MINOR.PATCH` create regular releases. All other tags create prereleases, with filesystem-safe identifiers for unusual names. The tagged commit determines the game content. The displayed version is stamped into a build copy only. The workflow leaves the source branch and the website unchanged.
 
-The Windows runner verifies the official Godot 4.7.2 editor and export template, embeds the game icon, builds the unsigned x64 executable, checks notices, extracts the ZIP and runs five headless suites from the extracted copy. Only the separate publishing job receives write access. It verifies the checksum and uses [GitHub CLI](https://cli.github.com/manual/gh_release_create) with the built-in token. The repository must allow Actions to create releases. No personal access token is needed. If publishing fails, inspect the Actions log and check Releases for a partial draft before retrying. Existing releases are never overwritten by this workflow.
+The Windows runner verifies the official Godot 4.7.2 editor and export template, embeds the game icon, builds the unsigned x64 executable, checks notices, extracts the ZIP and runs six headless suites from the extracted copy. Only the separate publishing job receives write access. It verifies the checksum and uses [GitHub CLI](https://cli.github.com/manual/gh_release_create) with the built-in token. The repository must allow Actions to create releases. No personal access token is needed. If publishing fails, inspect the Actions log and check Releases for a partial draft before retrying. Existing releases are never overwritten by this workflow.
 
 ## Manual distribution to other hosts
 
@@ -91,6 +91,8 @@ Keep `LICENSE` as the only licence file at the repository root. [Licensee's file
 
 Keep `Freedom-City-Source.zip` alongside the executable or at the site root. The launcher's Controls dialog links to this file on demand. Official packages include matching source, build scripts, notices and build inputs. The standalone source release also includes documentation screenshots. The original code uses GPL-3.0-only. Review [separate artwork terms](ASSET_LICENSES.md) before publishing your own build. Replace reserved images and branding unless you have permission. When packaging from a checkout, stage reviewed new source files first. The packager rejects untracked source candidates.
 
+For a fork, replace the absolute social card URL in web/index.html with your own address. The 1280 × 640 file is docs/media/social.jpg. It is excluded from the offline cache.
+
 ## Automated tests
 
 Use a dedicated test output directory. With Godot on PATH, first make the output directory and pass its absolute path with forward slashes as one argument. QA uses a separate user://qa directory. Keep QA files out of commits. Older-format checks are conditional on synthetic legacy.json and legacy2.json files in the output directory.
@@ -106,4 +108,4 @@ python tools/test_web.py chrome offline
 python tools/check_site.py
 ```
 
-Omit --adventure for base tests or replace it with --festival, --evening or --roadtest. Add --shots in a graphical run for captures. Benchmarks use real time without fixed FPS. Browser tests require Python Playwright, the selected browser channel or its Playwright Firefox binary, and the packaged release/site. They start a loopback server and a fresh context. The query ?test=1 opens the menu and adds read-only state telemetry. Ordinary visitors enter directly. Offline and check_site use the normal launcher.
+Omit --adventure for base tests or replace it with --festival, --evening, --welcome or --roadtest. Add --shots in a graphical run for captures. Benchmarks use real time without fixed FPS. Browser tests require Python Playwright, the selected browser channel or its Playwright Firefox binary, and the packaged release/site. They start a loopback server and a fresh context. The query ?test=1 opens the menu and adds read-only state telemetry. Ordinary visitors enter directly. Offline and check_site use the normal launcher.

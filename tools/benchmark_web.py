@@ -16,3 +16,8 @@ with run(browser, offline=True) as page:
     snap(page, "benchmark-" + browser)
     assert result["actions_ok"] and len(result["scenes"]) == 8
     assert page.locator("#out").is_visible()
+    with page.expect_download(timeout=10000) as export:
+        page.locator("#out").click()
+    assert export.value.suggested_filename.startswith("Freedom-City-benchmark-")
+    assert json.loads(export.value.path().read_text(encoding="utf8")) == result
+    print("PASS local benchmark export")

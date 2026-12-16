@@ -12,6 +12,9 @@ Extract all files and run Freedom City.exe. Single player, offline. Choose Free 
 Walk ahead from home. Gather wood, stone and berries. Give Pip a berry. Craft boards twice.
 Place a nest at Sunyard, then take two boards and two stones to Echo pier to restore the ferry.
 
+F1  דילוג על ההדרכה או התחלה מחדש / skip or replay First Steps
+הגדרות ← גרפיקה ← חסכוני במיוחד. ליעד של 30 פריימים בחרו איכות אוטומטית מתמשכת ויעד 30.
+For slower PCs try Settings > Graphics > Potato, then Adaptive with a target of 30 FPS.
 WASD  תנועה ונהיגה / move and drive      Mouse  מצלמה / look
 Shift  ריצה / run      Space  קפיצה או בלם יד / jump or handbrake
 F  רכב / car      E  פעולה / interact      C  מצלמה / view
@@ -19,6 +22,8 @@ B  סדנה / field kit     R  סיבוב / rotate     Z  ביטול בנייה 
 J  פסטיבל / festival     M  מפה / map     Tab  תיק / bag     P  חיים מקבילים / Parallel Lives
 F3  FPS     F4  נתונים / frame statistics     Esc  שמירה והגדרות / save and settings
 
+Benchmark.cmd  בדיקת ביצועים מקומית / Potato benchmark
+Reports   %APPDATA%\FreedomCity-04\benchmarks
 Saves     %APPDATA%\FreedomCity-04
 Use Esc > Save game > Export save or Esc > Load game > Import save for browser transfers.
 קוד המשחק זמין ברישיון GPLv3 בלבד. תנאי האיורים והסמלים מפורטים בנפרד בקובץ ASSET_LICENSES.md.

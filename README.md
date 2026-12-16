@@ -1,62 +1,75 @@
-# FREEDOM CITY • South Quay
+<p align="center"><img src="docs/media/hero.jpg" alt="Freedom City promotional illustration of Pip and the player above South Quay" width="100%"></p>
+<p align="center">
+  <a href="https://netanel1010.github.io/freedom-city/"><img src="docs/media/play.svg" alt="Play in browser" width="332"></a>
+  <a href="https://github.com/Netanel1010/freedom-city/releases/latest"><img src="docs/media/windows.svg" alt="Download for Windows" width="332"></a>
+</p>
 
-**0.4.3 experimental · Echo Isle**
-An offline single-player 3D life game in English and Hebrew. Meet Pip, build a home for a creature at Sunyard, bring a disused ferry back to life and find the signal across the bay. The neighbourhood also has work, a market, apartments, vehicles, festival challenges and Parallel Lives.
+# FREEDOM CITY
+**Your City. Your Choices. Your Future.**
 
-![The neighbourhood in the browser](docs/echo/pip.png)
+[![Web deployment](https://github.com/Netanel1010/freedom-city/actions/workflows/pages.yml/badge.svg)](https://github.com/Netanel1010/freedom-city/actions/workflows/pages.yml)
+[![Windows release](https://github.com/Netanel1010/freedom-city/actions/workflows/windows-release.yml/badge.svg)](https://github.com/Netanel1010/freedom-city/actions/workflows/windows-release.yml)
+[![Godot 4.7.2](docs/media/godot.svg)](game/project.godot)
+[![Code GPL-3.0-only](docs/media/license.svg)](LICENSE)
 
-## התחלה מהירה
+A single-player 3D life sim on the coast. Head out from your apartment, share a berry with Pip and turn an empty garden into a home. Fix the ferry to reach Echo Isle, or just drive along the waterfront as the lights come on.
 
-ב־Windows מחלצים את חבילת Windows ומפעילים את Freedom City.exe. אפשר לשחק ללא חיבור לרשת. גרסת 0.4 שומרת בנפרד. בדפדפן פותחים את כתובת האתר אחרי פרסום ולוחצים על ״לשחק עכשיו״. לבדיקת האתר במחשב ראו [הוראות הפעלה ופרסום](docs/WEB.md).
+**Free to play · English and Hebrew · No account · Offline on Windows**
 
-לכו ישר מהדירה ואספו עצים, אבנים ופירות עם E. הציעו לפיפ פרי. פתחו סדנה עם B והכינו לוחות פעמיים. בחצר השמש בחרו קן, כוונו למשבצת פנויה והניחו אותו עם E. קחו את הרכב למזח הישן, תקנו את המעבורת וצאו לאי ההד. אם רוצים לשחק בקצב רגוע, בחרו ״חיים חופשיים״ בתפריט ההשהיה. אין חובה להשלים משימות.
+<div dir="rtl">
+עיר חוף קטנה בקצב שלכם. אספו פירות, הכירו את פיפ ובנו לו קן. אפשר לצאת להפלגה, לפתוח עסק או פשוט להקשיב לגלים. בחרו ״חיים חופשיים״ כדי לשחק בלי רעב או שכר דירה.
+</div>
 
-## Play
+## Make the quay your own
 
-* **Windows x64** — extract the entire Windows ZIP, then run `Freedom City.exe`. The game pack is embedded. The build is unsigned. Keep the notices with the game. Each player has their own local progress.
-* **Web** — open the hosted site and press **Play now**. Click in the game to capture the mouse. No account or installer. Use a desktop keyboard and mouse. Opening HTML as a local file cannot load the game. The site package has no public address until you publish it.
-* **Developers** — open `game/project.godot` with Godot 4.7.2 and press F5. See [building, hosting and testing](docs/WEB.md).
+| | |
+| --- | --- |
+| ![The player on the South Quay boardwalk](docs/media/boardwalk.jpg) | ![A drive through town](docs/media/drive.jpg) |
+| **Start close to home.** Meet four creatures, make boards, plant fruit and build at Sunyard. | **Take the long way.** Pick a car colour, try the timed circuit or help the neighbours. |
+| ![Setting out on Echo Isle](docs/media/island.jpg) | ![The lighthouse and ferry pier in late afternoon](docs/media/coast.jpg) |
+| **Follow the tide.** Repair the pier and look for the crystals that unlock new plans. | **Unwind.** Float lanterns, compose a pond melody or try a different choice in Parallel Lives. |
 
-## First trip
+*The banner is generated promotional art. The gallery shows the actual game, including in-engine camera views.*
 
-1. Walk forward on the pavement. Pick up wood, stone and berries with E. Approach Pip by the crossing and offer a berry. Watch for the stone Pip gives you.
-2. Open **B → Make 2 boards** twice. Follow the gold marker to Sunyard opposite your block. Stand inside the grass, look into the plot, choose **B → Build → Nest** and rotate with R. Place with E. A companion you have befriended can settle beside the nest.
-3. Collect more wood for a berry patch. Water it or gather materials until the crop is ripe. Walk or drive to Echo pier. Fix the ferry using two boards and two stones. Interact again to cross.
-4. Look for prisms beside the arch. Extra plans include a mist collector for the garden and an upgrade for the car. Return by the landing. Make a manual save or compare two paths with P.
-5. For an open-ended visit choose **Free Life** from pause. Pick rules for hunger, energy, yield, challenge timing, weather, rent, day duration and collision damage. Use **B → Arts at the pier** for the older music and drawing activities.
+## Your first few minutes
 
-## Controls
+1. **Browser** · Open [the game](https://netanel1010.github.io/freedom-city/) and select Play. Click the game for mouse look. **Windows** · Get the Windows x64 ZIP from the [latest release](https://github.com/Netanel1010/freedom-city/releases/latest), extract the whole folder and run `Freedom City.exe`.
+2. Walk straight ahead from the apartment. Pick up wood, stone and fruit, then offer Pip a berry. Check your bag. Make two boards, head to Sunyard and place a nest. **Z** returns the materials if you change your mind.
+3. **Esc → Save game** gives you a manual slot. Choose **Continue** for the autosave or **Load game** to revisit a slot. Export a save before clearing browser data. Transfer files between editions using Export and Import.
 
-| Default | Action |
-|---|---|
-| WASD, mouse | Walk, steer and look around |
-| Shift, Alt, Ctrl | Sprint, walk slowly, crouch |
-| Space, F, L, C | Jump or handbrake, enter or leave car, headlights, camera |
-| E, B | Interact or place, open field kit with stocks and plans |
-| R, Z, Esc | Rotate preview, undo recent construction with refund, cancel or pause |
-| Tab, M, J, P | Bag, map, festival, Parallel Lives |
-| F3, F4 | Live FPS, two-second frame statistics |
-| Escape, arrows, Enter | Pause, navigate and select. Use Settings to change keys and mouse sensitivity |
+This branch includes [First Steps in 0.5.0](CHANGELOG.md). The buttons always open the deployed site and latest stable Windows release. Their versions can differ from this branch.
 
-R and Z are fixed construction shortcuts. Avoid assigning them to other actions. Some browsers reserve keys. Use Settings → Graphics → Show FPS if F3 is intercepted. Fullscreen on Web is in the page header on the landing and pause screens.
+| Action | Default controls |
+| --- | --- |
+| Move or steer · look · camera | WASD · mouse · C |
+| Run · jump or handbrake · enter or leave car | Shift · Space · F |
+| Interact or place · bag · craft and build | E · Tab · B |
+| Rotate · cancel preview · undo | R · Esc · Z |
+| Map · festival · Parallel Lives | M · J · P |
+| Skip or replay first steps · settings | F1 · Esc |
+| FPS · frame statistics | F3 · F4 |
 
-## Save safety
+**Play at your pace.** Free Life lets you switch off hunger, energy drain, rent and vehicle damage. Adjust text, camera assistance, mouse speed, motion, bindings and six sound levels in Settings. [More about the island and workshop](docs/ECHO.md)
 
-Windows 0.4.3 shares `%APPDATA%\FreedomCity-04` with 0.4.0 through 0.4.2. Older 0.3 saves stay separate. Use **Esc → Save game → Export save** to write a new JSON and **Esc → Load game → Import save** to transfer a browser save into a free slot. Select the imported slot to play it. Web imports and exports the same JSON via pause. Never publish saves. There is no cloud sync. Let the game finish saving before closing the tab.
+<details>
+<summary><strong>Platforms, graphics and performance</strong></summary>
 
-## Project guide
+- **Windows x64** with a Vulkan-capable GPU and driver for the default Forward+ build. The portable ZIP runs locally. Keyboard and mouse recommended.
+- **Desktop browser** with WebGL 2, WebAssembly and hardware acceleration. Use an up-to-date Chrome, Edge or Firefox with pointer lock and gzip decoding. If you see a software rendering notice, check browser graphics acceleration. Offline reload and persistent saves depend on browser storage. Safari, touch-only play and physical gamepads have not been validated.
+- **Slow computer?** Try Graphics → Potato, shadows off and a 30 FPS target in Adaptive mode. The frame limit is independent. Try 37.5% internal scale manually if necessary. Higher settings restore geometry, shadows and effects. Disable VSync and the frame limit for uncapped Windows testing.
+- An older integrated GPU with 4 GB of system memory remains an unverified target. Run `Benchmark.cmd` in the extracted Windows folder to test your PC. [Measured results, hardware and benchmark instructions](docs/QA05.md)
 
-* [Automatic GitHub Pages deployment from main](docs/WEB.md#github-pages)
-* [Automatic Windows releases from tags](docs/WEB.md#windows-releases)
-* [Static hosting and build instructions](docs/WEB.md)
-* [Architecture, graphics presets, limitations and roadmap](docs/ECHO.md)
-* [Test results, hardware, performance and playtest checklist](docs/QA04.md)
-* [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](docs/ASSET_LICENSES.md)
+</details>
 
-## Licence
+<details>
+<summary><strong>Development and next steps</strong></summary>
 
-אפשר להוריד ולשחק בחינם. הקוד זמין ברישיון GPLv3 בלבד. לאיורים, לסמל ולתמונות המשחק יש [תנאים נפרדים](docs/ASSET_LICENSES.md).
+Open `game/project.godot` in Godot 4.7.2 Standard and run the main scene. The same GDScript drives the Windows and single-threaded Web builds. With matching templates and the development tools in place, follow the [build and test guide](docs/WEB.md#build-from-source). Pages follows main and Windows releases follow tags. No publishing is needed to play locally.
 
-Copyright © 2026 Netanel1010. You may redistribute and modify the original program under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). The program comes without warranty. This includes the code that generates graphics and audio. The [asset register](docs/ASSET_LICENSES.md) sets out the separate terms for standalone artwork and branding. See also the [Godot notices](licenses/GODOT_NOTICES.txt) and [Heebo licence](game/ui/Heebo-OFL.txt).
+Next priorities are older integrated GPUs, guided play sessions with families, and better controller prompts. See [release history](CHANGELOG.md) and [contributing](CONTRIBUTING.md).
 
-Find the matching project source in `Freedom-City-Source.zip` inside the Windows package or through **Controls → Source** on the Web landing screen.
+</details>
+
+## Code and artwork
+
+© 2026 Netanel1010. The original code is [GPL-3.0-only](LICENSE). Standalone artwork, branding and screenshots have [separate terms](docs/ASSET_LICENSES.md). Official packages include matching source, [Godot notices](licenses/GODOT_NOTICES.txt) and the [Heebo licence](game/ui/Heebo-OFL.txt).

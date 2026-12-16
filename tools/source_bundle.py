@@ -11,8 +11,8 @@ SOURCE = "Freedom-City-Source.zip"
 def source_files():
     names = set("""
         LICENSE README.md .gitignore .gitattributes CHANGELOG.md CONTRIBUTING.md
-        docs/ASSET_LICENSES.md Play-Web.cmd licenses/GODOT_NOTICES.txt
-        docs/ECHO.md docs/WEB.md docs/QA04.md docs/START_HERE.txt
+        docs/ASSET_LICENSES.md Play-Web.cmd Benchmark.cmd licenses/GODOT_NOTICES.txt
+        docs/ECHO.md docs/QA05.md docs/WEB.md docs/QA04.md docs/START_HERE.txt
         .github/workflows/pages.yml .github/workflows/windows-release.yml
         game/project.godot game/export_presets.cfg game/main.tscn game/main.gd
         game/ui/Heebo-OFL.txt game/ui/Heebo.ttf game/freedom-city.svg
@@ -28,6 +28,9 @@ def source_files():
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "tools").glob("*.py"))
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/media").glob("*")
                  if p.suffix in {".jpg", ".svg"})
+    names.update(f"docs/measurements/{key}.json" for key in (
+        "intel-before", "intel-after", "chrome-before", "chrome-after", "rtx-high"
+    ))
     if (ROOT / ".git").exists():
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
         if names.difference(tracked):

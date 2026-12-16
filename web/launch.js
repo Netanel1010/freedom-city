@@ -19,7 +19,7 @@ function locale(){
  $('focus').textContent=t('Click to look around','לחיצה להפעלת המצלמה');
  $('meta').textContent=t('3D adventure   /   Single player   /   Keyboard + mouse','הרפתקה בתלת־ממד   /   שחקן יחיד   /   מקלדת ועכבר');
  $('list').replaceChildren();
- for(const [key,en,iw] of [['WASD','Move or drive','תנועה ונהיגה'],['Mouse','Look around','מבט חופשי'],['Shift / Space','Sprint / jump','ריצה וקפיצה'],['E / F','Interact / drive','פעולה וכניסה לרכב'],['B','Craft and build','יצירה ובנייה'],['J / M','Festival / map','פסטיבל ומפה'],['Tab','Bag','תיק'],['F3','FPS counter','מונה פריימים'],['Esc','Pause / save / transfer','השהיה ושמירות']]){
+ for(const [key,en,iw] of [['WASD','Move or drive','תנועה ונהיגה'],['Mouse','Look around','מבט חופשי'],['Shift / Space','Sprint / jump','ריצה וקפיצה'],['E / F','Interact / drive','פעולה וכניסה לרכב'],['B','Craft and build','יצירה ובנייה'],['J / M','Festival / map','פסטיבל ומפה'],['Tab','Bag','תיק'],['F1','Skip / replay first steps','דילוג או חזרה להדרכה'],['F3','FPS counter','מונה פריימים'],['Esc','Pause / save / transfer','השהיה ושמירות']]){
  const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=t(en,iw);$('list').append(dt,dd);
  }
 }
@@ -51,6 +51,7 @@ window.Quay={
  ready(persistent){
  live=true; $('start').hidden=true;document.body.classList.add('running');$('out').hidden=tourMode;$('in').hidden=tourMode;canvas.focus();setMode(mode);
  if(!persistent)toast('Browser storage unavailable. Export before leaving.','האחסון חסום. כדאי לייצא שמירה לפני היציאה.');
+ else if(Quay.software&&!tourMode)toast('Software rendering detected. For smoother play, check browser graphics acceleration.','זוהה רינדור תוכנה. למשחק חלק יותר כדאי לבדוק אם האצת הגרפיקה בדפדפן פעילה.');
  if(!Quay.testing && 'serviceWorker' in navigator)navigator.serviceWorker.ready.then(r=>r.active?.postMessage('playable')).catch(()=>{});
  if(queued){const text=queued;queued=null;setTimeout(()=>bridge.take(text),300)}
  },
@@ -103,7 +104,8 @@ async function launch(){
  if(!gl||!window.WebAssembly||!window.DecompressionStream||!canvas.requestPointerLock)throw Error(t('WebGL 2, WebAssembly, pointer lock and gzip decoding are required. Use a current desktop browser with hardware acceleration.','נדרש דפדפן מחשב עדכני עם האצת חומרה ותמיכה ב־WebGL 2, נעילת עכבר ו־WebAssembly.'));
  const debug=/Firefox/.test(navigator.userAgent)?null:gl.getExtension('WEBGL_debug_renderer_info');
  const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
- Quay.tier=/RTX|Radeon RX|GeForce GTX/i.test(gpu)?1:0;
+ Quay.software=/SwiftShader|llvmpipe|softpipe|Software Rasterizer|Microsoft Basic Render/i.test(gpu);
+ Quay.tier=Quay.software?-2:/RTX|Radeon RX|GeForce GTX/i.test(gpu)?1:0;
  gl.getExtension('WEBGL_lose_context')?.loseContext();
  $('ready').hidden=true;$('loading').hidden=false;$('lang').disabled=true;
  const script=document.createElement('script');script.src='index.js';

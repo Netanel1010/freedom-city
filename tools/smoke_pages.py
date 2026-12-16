@@ -34,8 +34,15 @@ def check_game(url):
             if page.locator("#start").is_visible():
                 raise RuntimeError(page.locator("#phase").inner_text())
             page.wait_for_function("() => Quay.info.fps > 0", timeout=60_000, polling=250)
+            # Give software WebGL a fully focused canvas before sending a real key.
+            page.locator("#game").focus()
+            print("Before Escape", page.evaluate("[Quay.info,Quay.software,Quay.tier]"), flush=True)
             page.keyboard.press("Escape")
-            page.wait_for_function("() => Quay.info.mode === 'pause'", timeout=30_000, polling=250)
+            try:
+                page.wait_for_function("() => Quay.info.mode === 'pause'", timeout=90_000, polling=250)
+            except Exception:
+                print("Last game state", page.evaluate("Quay.info"), errors, flush=True)
+                raise
             if errors:
                 raise RuntimeError("\n".join(errors))
             print("PASS: game loaded under /freedom-city/, rendered frames and responded to Escape")

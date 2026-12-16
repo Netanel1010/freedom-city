@@ -27,7 +27,7 @@ def pack(key,folder,files):
     hashes.append(sha256(output.read_bytes()).hexdigest()+'  '+output.name)
     print(key,len(items),output.stat().st_size,'bytes verified')
 web_files='index.html .nojekyll coast.css coast.jpg index.js launch.js sw.js engine.bin city.bin icon.png fc192.png fc512.png manifest.webmanifest index.audio.worklet.js index.audio.position.worklet.js Heebo.ttf Heebo-OFL.txt GODOT_NOTICES.txt ASSET_LICENSES.md'.split()
-windows_files=['Freedom City.exe','Freedom City.ico','START_HERE.txt','ASSET_LICENSES.md','GODOT_NOTICES.txt','Heebo-OFL.txt']
+windows_files=['Freedom City.exe','Benchmark.cmd','Freedom City.ico','START_HERE.txt','ASSET_LICENSES.md','GODOT_NOTICES.txt','Heebo-OFL.txt']
 web_files.extend(['social.jpg','LICENSE.txt',SOURCE])
 windows_files.extend(['LICENSE',SOURCE])
 sources=list(source_files())

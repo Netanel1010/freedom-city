@@ -1,5 +1,14 @@
 # Release history
 
+## 0.5.0 • First Steps (local candidate)
+- Reworked Potato with tiled scenery, lighter water and shaders, distant actor models and selective animation updates. Added physics interpolation, calibration and optional adaptive quality.
+- Detect known software renderers in the Web launcher, suggest checking acceleration and start fresh profiles on Potato.
+- Added an eight-scene Windows and Web benchmark with local JSON reports and a double-click Windows launcher. See [results and limitations](docs/QA05.md).
+- Added ten contextual steps, a nest shortcut, bag material counts, blocked-placement guidance, text sizes, camera levelling and basic controller input. Older saves start with the introduction off.
+- Reattached the second eye, brow and ear to the head. Added catchlights and a small smile.
+- Replaced the sped-up wind loop with soft filtered rain and scattered droplets. Added room and shore mixing, master, vehicle and weather controls and gentler feedback.
+- Updated the player guide, key art and sharing image. Both build paths now run the First Steps test.
+
 ## 0.4.3 • Code and artwork licensing
 - Released the original code under GPL-3.0-only and documented separate terms for standalone artwork and branding.
 - Included matching source in both distributions and added a GitHub licence detection check.
