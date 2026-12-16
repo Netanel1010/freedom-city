@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071d29">
+<title>Freedom City · South Quay</title>
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="coast.css">
+<body>
+<canvas id="game" tabindex="0" aria-label="Freedom City"></canvas>
+<header><a class="brand" href="." aria-label="Freedom City"><img src="icon.png" alt=""> SOUTH QUAY</a><div id="bar">
+<button id="lang">עברית</button><button id="out" hidden>Export save</button><button id="in">Import save</button><button id="full">⛶ &nbsp; Fullscreen</button>
+</div></header>
+<main id="start">
+<section>
+<div class="eyebrow" id="kicker">A WORLD OF YOUR OWN</div>
+<h1>FREEDOM<br><b>CITY</b><i></i></h1>
+<p id="intro">Gather along the coast. Build a home for a new friend. Bring the old pier back to life.</p>
+<div id="ready"><button id="play">Play now</button><button id="guide">Controls</button></div>
+<div id="loading" hidden><progress id="meter" max="100" value="0"></progress><div id="phase" role="status"></div></div>
+</section>
+<footer><span id="meta">3D adventure &nbsp; / &nbsp; Single player &nbsp; / &nbsp; Keyboard + mouse</span><span>FC &nbsp; 04 &nbsp; • &nbsp; WEB</span></footer>
+</main>
+<dialog id="help"><h2 id="how">Controls</h2><dl id="list"></dl><button id="close">OK</button></dialog>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<div id="hint" hidden aria-live="polite"></div>
+<button id="focus" hidden>Click to look around</button>
+<script src="launch.js"></script>
+</body></html>
