@@ -101,7 +101,7 @@ func interact():
 		else:
 			art.burst(p)
 			g.toast(name+t(" • A happy little trill"," • ציוץ של שמחה"))
-		g.audio.play("select",.93+.23*crit)
+		g.audio.play("trill",.91+.126*crit)
 		return true
 	if patch>=0 and g.focus_id in ["harvest","grow"]:
 		var row=s.built[patch]
@@ -183,6 +183,7 @@ func place():
 	elif payment(D.PIECES[project][2]):
 		s.built.append(cell.duplicate())
 		undo.append(cell.duplicate())
+		g.audio.play("wood")
 		cancel()
 		feedback(p,t("Built in Sunyard • Z to undo","נבנה בחצר השמש • Z לביטול"),.79)
 

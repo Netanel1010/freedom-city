@@ -3,6 +3,8 @@ var streams={}
 var layers={}
 var effects=[]
 var cfg
+var drops
+var swell=0.
 var rainfall
 var engine
 var air
@@ -45,12 +47,17 @@ func synth(name,seconds,freq,style,loop=false):
 func build(settings):
 	cfg=settings
 	rng.seed=225
-	synth("select",.16,659.25,"note")
-	synth("coin",.61,987.77,"note")
+	synth("select",.13,440.,"note")
+	synth("coin",.47,659.25,"note")
 	synth("door",.38,97,"thud")
 	synth("step",.14,116,"thud")
 	synth("motor",1.,55,"engine",true)
-	synth("breeze",2.,0,"air",true)
+	synth("breeze",5.,0,"air",true)
+	synth("trill",.28,523.25,"note")
+	synth("wood",.19,172.,"thud")
+	var shower=preload("res://sound/shower.gd")
+	streams.rain=shower.make(rng,8.3)
+	streams.drops=shower.make(rng,11.7,true)
 	compose()
 	for n in 7:
 		var a=AudioStreamPlayer.new()
@@ -58,8 +65,8 @@ func build(settings):
 		effects.append(a)
 	music=layer("music")
 	air=layer("breeze")
-	rainfall=layer("breeze")
-	rainfall.pitch_scale=2.38
+	rainfall=layer("rain")
+	drops=layer("drops")
 	engine=layer("motor")
 	sea=AudioStreamPlayer3D.new()
 	sea.stream=streams.breeze
@@ -68,6 +75,7 @@ func build(settings):
 	sea.max_distance=110.
 	sea.pitch_scale=.62
 	add_child(sea)
+	sea.volume_db=-70.
 	sea.play()
 
 func layer(id):
@@ -107,21 +115,29 @@ func play(id,pitch=1.):
 	var a=effects[fx_index]
 	fx_index=(fx_index+1)%effects.size()
 	a.stream=streams[id]
-	a.pitch_scale=pitch
-	a.volume_db=linear_to_db(maxf(.0001,cfg.effects*(.24 if id=="step" else .54)))
+	a.pitch_scale=pitch*rng.randf_range(.968,1.032)
+	a.volume_db=linear_to_db(maxf(.0001,cfg.effects*(.18 if id=="step" else .29 if id=="select" else .41)))
 	a.play()
 
-func mix(driving,speed,inside,menu,wet,stereo=false,quiet=0.):
+func fade_to(a,level,rate):
+	a.volume_linear=lerpf(a.volume_linear,maxf(.00001,level),rate)
+
+func mix(dt,driving,speed,inside,menu,wet,shore,stereo=false,quiet=0.):
+	AudioServer.set_bus_volume_linear(0,clampf(cfg.master,0.,1.))
+	swell+=dt
+	var smooth=1.-exp(-dt*2.35)
+	var level=1.-quiet
 	music.pitch_scale=.84 if stereo else 1.
-	rainfall.volume_db=linear_to_db(maxf(.0001,cfg.ambient*wet*.88))
-	music.volume_db=linear_to_db(maxf(.0001,cfg.music*(.87 if stereo else .68 if menu else .37)))
-	air.volume_db=linear_to_db(maxf(.0001,cfg.ambient*(.056 if inside else .26)))
-	sea.volume_db=linear_to_db(maxf(.0001,cfg.ambient*(0. if inside else .78)))
-	engine.volume_db=linear_to_db(maxf(.0001,cfg.effects*(.23 if driving else 0.)))
-	if quiet>0.:
-		var fade=linear_to_db(maxf(.00001,1.-quiet))
-		for a in [music,rainfall,air,sea,engine]: a.volume_db+=fade
-	engine.pitch_scale=.85+fmod(absf(speed),9.)*.129+absf(speed)*.045
+	var rain=cfg.weather*wet*level
+	fade_to(rainfall,rain*(.104 if inside else .245-.04*shore),smooth)
+	fade_to(drops,rain*(.041 if inside else .19+.14*wet),smooth)
+	drops.pitch_scale=lerpf(drops.pitch_scale,.62 if inside else 1.-.12*shore,smooth)
+	fade_to(music,cfg.music*level*(.78 if stereo else .54 if menu else .35),smooth)
+	fade_to(air,cfg.ambient*level*(.045 if inside else .22),smooth)
+	var tide=.61+.14*sin(swell*.83)+.07*sin(swell*1.39)
+	fade_to(sea,cfg.ambient*level*(0. if inside else tide),smooth)
+	fade_to(engine,cfg.vehicles*level*(.205 if driving else 0.),1.-exp(-dt*8.))
+	engine.pitch_scale=lerpf(engine.pitch_scale,.82+minf(2.1,absf(speed)*.078),1.-exp(-dt*6.))
 
 func silence():
 	for child in get_children():

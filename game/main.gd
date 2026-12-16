@@ -500,7 +500,7 @@ func _process(dt):
 	if fest.studio.visible: fest.studio.update_view(self,dt)
 	dusk.music.tick(dt,mode=="evening",dusk.kind,dusk.sand.drawing,dusk.freeze)
 	var sailing=mode=="event" and fest.id=="boat"
-	audio.mix(sailing or (car.driving and mode=="play"),fest.speed if sailing else car.speed,s.inside,not playing,weather.wet if playing else 0.,playing and s.inside and fest.music_time>0.,dusk.music.mix_level)
+	audio.mix(dt,sailing or (car.driving and mode=="play"),fest.speed if sailing else car.speed,s.inside,not playing,weather.rainfall if playing else 0.,smoothstep(72.,92.,here().x),playing and s.inside and fest.music_time>0.,dusk.music.mix_level)
 	dusk.home_song(dt,playing and s.inside and fest.music_time>0. and mode=="play")
 	hud.queue_redraw()
 

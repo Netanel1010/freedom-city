@@ -143,7 +143,7 @@ func build():
 			add("set_shadow",t("Shadows","צללים"),[no,"Low","Medium","High"][c.shadow])
 		"sound":
 			title=t("Sound","שמע")
-			for item in [["music","Music","מוזיקה"],["effects","Effects","אפקטים"],["ambient","Ambience","סביבה"]]:
+			for item in [["master","Master","עוצמה כללית"],["weather","Weather","מזג אוויר"],["vehicles","Vehicles","כלי רכב"],["music","Music","מוזיקה"],["effects","Effects","אפקטים"],["ambient","Ambience","סביבה"]]:
 				add("set_"+item[0],t(item[1],item[2]),"%d%%"%roundi(c[item[0]]*100))
 		"bindings":
 			title=t("Key bindings","מיפוי מקשים")

@@ -1,5 +1,6 @@
 extends Node3D
 var rain=GPUParticles3D.new()
+var rainfall=0.
 var wet=0.
 var fog=0.
 var windy=false
@@ -33,10 +34,11 @@ func tick(s,pos,city):
 	# Three-hour rain fronts and morning mist follow the save's local clock.
 	var phase=fposmod(s.hour+2.*(s.day-1),12.)
 	var outside=not s.inside
-	wet=(smoothstep(6.6,7.25,phase)*(1.-smoothstep(8.75,9.45,phase))) if outside else 0.
+	rainfall=(smoothstep(6.6,7.25,phase)*(1.-smoothstep(8.75,9.45,phase)))
 	fog=(smoothstep(4.,5.,s.hour)*(1.-smoothstep(7.,8.5,s.hour))) if outside else 0.
-	if s.rules[4]==1: wet=0.
-	if s.rules[4]==2 and outside: wet=.83
+	if s.rules[4]==1: rainfall=0.
+	if s.rules[4]==2: rainfall=.83
+	wet=rainfall if outside else 0.
 	position=pos+Vector3(-1,11.5,0)
 	rain.emitting=wet>.06
 	rain.amount_ratio=wet

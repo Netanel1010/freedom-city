@@ -8,7 +8,7 @@ const DEFAULTS = {
 }
 var keys = DEFAULTS.duplicate()
 var cfg = {"text":100,"assist":false,"auto_mode":1,"target":60,"he":true, "look":1.0, "quality":2,"scale":1.0,"limit":0,"sync":true,"show_fps":true,
-	"shadow":2,"music":0.45,"effects":0.75,"ambient":0.5,"fullscreen":false,"motion":true,"detail":false}
+	"master":.9,"weather":.7,"vehicles":.7,"shadow":2,"music":0.45,"effects":0.75,"ambient":0.5,"fullscreen":false,"motion":true,"detail":false}
 var path = "user://options.cfg"
 
 func load_options():
