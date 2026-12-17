@@ -1,4 +1,5 @@
 extends Node3D
+const MeshBatches=preload("res://city/mesh_batches.gd")
 # Static district props share a MultiMesh per primitive and surface. Articulated
 # props use individual instances so wheels and limbs can be animated.
 var batch = false
@@ -45,6 +46,7 @@ func paint(tint,style,instanced):
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	else:
 		m.roughness = 0.87
+	if not instanced:m.set_meta("paint_style",style)
 	paints[key] = m
 	return m
 

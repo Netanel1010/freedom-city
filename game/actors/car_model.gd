@@ -106,6 +106,11 @@ func build(color="f3a139",owned=true):
 			box(Vector3(k*.96,.64,0),Vector3(.032,.065,3.31),"ffbd33",Vector3.ZERO,"glow")
 		trim.visible=false
 	base=null
+	if owned:batch_rig(true)
+
+func batch_rig(owned):
+	for pivot in wheels:MeshBatches.merge(pivot,pivot.get_children())
+	MeshBatches.merge(suspension,suspension.get_children().filter(func(n):return (not owned or not n in paintwork) and not n in brake))
 
 func customize(color,wing,gold):
 	for mesh in paintwork:

@@ -127,6 +127,7 @@ func cancel():
 		art.ghost.queue_free()
 		art.ghost=null
 	preview_mats.clear()
+	preview_colour=Color.TRANSPARENT
 
 func begin(n):
 	if g.car.driving or s.inside or s.isle or g.here().distance_to(D.YARD)>18.:
@@ -145,6 +146,8 @@ func begin(n):
 	g.show_menu("play")
 	preview()
 
+var preview_colour=Color.TRANSPARENT
+
 func preview():
 	var p=g.here()+Vector3.FORWARD.rotated(Vector3.UP,g.camera.yaw)*3.35
 	var x=clampi(roundi((p.x-14.)/2.25),0,7)
@@ -156,12 +159,17 @@ func preview():
 	allowed=distance<5.3 and p.distance_to(dest)<2.81 and (occupied if project==7 else not occupied and distance>1.82 and g.car.position.distance_to(dest)>3.62)
 	var col=Color("7cecd4") if allowed else Color("ef564e")
 	if is_instance_valid(art.ghost):
-		art.ghost.position=dest
-		art.ghost.rotation.y=angle*PI*.5
-		for mat in preview_mats: mat.albedo_color=Color(col,.62)
+		if art.ghost.position!=dest:art.ghost.position=dest
+		var rotation=angle*PI*.5
+		if not is_equal_approx(art.ghost.rotation.y,rotation):art.ghost.rotation.y=rotation
 	art.marker.visible=true
-	art.marker.position=dest
-	for node in art.marker.get_children(): node.material_override=art.paint(col,"glow",false)
+	if art.marker.position!=dest:art.marker.position=dest
+	if preview_colour!=col:
+		preview_colour=col
+		for mat in preview_mats:
+			mat.vertex_color_use_as_albedo=false
+			mat.albedo_color=Color(col,.62)
+		for node in art.marker.get_children():node.material_override=art.paint(col,"glow",false)
 
 func find_at(x,z):
 	for i in s.built.size():

@@ -49,11 +49,14 @@ func run(q,g):
 	q.tap(KEY_E)
 	await q.wait_ticks(12)
 	await q.shot("nest")
+	var nest=a.art.plots[0]
+	var nest_body=nest.find_children("*","StaticBody3D",true,false)[0]
 	q.move_to(Vector3(22,0,41),PI)
 	g.s.supply[0]+=2
 	g.choose("piece_1")
 	q.tap(KEY_E)
 	q.check(g.s.built.size()==2,"garden planted")
+	q.check(a.art.plots[0]==nest and nest_body.is_inside_tree(),"placing a plot retains existing model and collision")
 	q.move_to(a.D.site(g.s.built[-1])+Vector3(1.44,0,0))
 	for i in 4: q.tap(KEY_E)
 	q.check(g.s.supply[2]==4,"water and harvest")

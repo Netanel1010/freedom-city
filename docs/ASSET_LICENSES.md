@@ -1,6 +1,6 @@
 # FREEDOM CITY · Asset register
 
-Release 0.5.0 • South Quay / Echo Isle
+Release 0.5.1 • South Quay / Echo Isle
 
 ## Code · GPL-3.0-only
 

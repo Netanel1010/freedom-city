@@ -33,19 +33,17 @@ func facade(model):
 
 func restore_models():
 	for item in people+cars:
-		if item.has("proxy"):
-			item.proxy.hide()
-			if item.has("model"):item.model.show()
-			else:item.node.hips.show()
+		item.proxy.hide()
+		if item.has("model"):item.model.show()
+		else:item.node.hips.show()
 
 func distant(item,model,body,dist2):
 	if not economy:return false
-	var far=dist2>400.
-	if not item.has("proxy"):
-		if not far:return false
-		item.proxy=facade(model)
-	body.visible=not far
-	item.proxy.visible=far and dist2<6084.
+	# Hysteresis avoids flicker when crossing the detail boundary repeatedly.
+	var far=dist2>(441. if body.visible else 324.)
+	if body.visible==far:body.visible=not far
+	var show_proxy=far and dist2<6084.
+	if item.proxy.visible!=show_proxy:item.proxy.visible=show_proxy
 	if item.proxy.visible and model==item.node:item.proxy.transform=model.transform
 	return far
 const IDS=["noa","eli","tal","dan","or","gal","lev","kim","maya","ben"]
@@ -69,7 +67,10 @@ func build():
 		model.position=Vector3(walks[i][0][0],0,walks[i][0][1])
 		model.rotation.y=-PI/2 if i==0 or i==2 else PI/2
 		model.phase=i
-		people.append({"node":model,"route":walks[i],"index":0,"dir":1,"wait":i*.6,"id":i})
+		var proxy=facade(model)
+		proxy.hide()
+		model.batch_rig()
+		people.append({"node":model,"route":walks[i],"index":0,"dir":1,"wait":i*.6,"id":i,"proxy":proxy})
 	for i in 6:
 		var car=AnimatableBody3D.new()
 		car.sync_to_physics=false
@@ -84,7 +85,10 @@ func build():
 		car.add_child(mesh)
 		mesh.build(["407779","c44539","f7edd4","415573","e9ebdf","7fa7b4"][i],false)
 		add_child(car)
-		cars.append({"node":car,"model":mesh,"s":float(i*86+18),"speed":6.5})
+		var proxy=facade(mesh)
+		proxy.hide()
+		mesh.batch_rig(false)
+		cars.append({"node":car,"model":mesh,"s":float(i*86+18),"speed":6.5,"proxy":proxy})
 		place(cars.back())
 
 func road(distance):

@@ -19,7 +19,7 @@ var beacon
 var is_night = false
 var weather_time = 0.
 var signals=[]
-var cross_phase=0
+var cross_phase=-1
 var day = 1.
 var economy=false
 var lamps_enabled = true
@@ -50,11 +50,16 @@ func build():
 		for k in [-1,1]:
 			box(Vector3(.27*k,0,0),Vector3(.59,.055,.16),"ffefd6",Vector3(0,0,k*.35))
 			box(Vector3(.71*k,.035,0),Vector3(.35,.04,.12),"344058",Vector3(0,0,-k*.35))
+		MeshBatches.merge(bird,bird.get_children())
 		seagulls.append(bird)
 	base=null
+	var signal_start=get_child_count()
 	for junction in [Vector3.ZERO,Vector3(70,0,0),Vector3(-70,0,0),Vector3(0,0,60),Vector3(0,0,-60)]:
 		for i in 4:
 			signal_post(junction,i)
+	var bulbs=[]
+	for post in signals:bulbs.append_array(post[1])
+	MeshBatches.merge(self,get_children().slice(signal_start).filter(func(n):return not n in bulbs),true)
 	cart=joint(Vector3(87,0,14))
 	base=cart
 	box(Vector3(0,.68,0),Vector3(1.32,.94,2.74),"126263")
@@ -71,6 +76,7 @@ func build():
 	var board=sign_text("Q U A Y    •    C O F F E E",Vector3(86.19,.78,14),.207,"ffe3a1",-PI/2)
 	board.reparent(cart)
 	base=null
+	MeshBatches.merge(cart,cart.get_children())
 	cart.visible=false
 	gate=joint(Vector3.ZERO)
 	base=gate
@@ -531,12 +537,13 @@ func atmosphere():
 func lighting(hour,dt):
 	weather_time+=dt
 	var signal_time=fposmod(weather_time,20.)
-	cross_phase=0 if signal_time<8.8 else 1 if signal_time<10. else 2 if signal_time<18.8 else 3
-	for post in signals:
-		var active=0
-		if post[0]==int(cross_phase/2): active=2 if cross_phase%2==0 else 1
-		for i in 3:
-			post[1][i].visible=i==active
+	var phase=0 if signal_time<8.8 else 1 if signal_time<10. else 2 if signal_time<18.8 else 3
+	if phase!=cross_phase:
+		cross_phase=phase
+		for post in signals:
+			var active=0
+			if post[0]==int(cross_phase/2): active=2 if cross_phase%2==0 else 1
+			for i in 3:post[1][i].visible=i==active
 	var a=(hour-6.)*PI/12.
 	var alt=sin(a)
 	day = smoothstep(-.17,.22,alt)

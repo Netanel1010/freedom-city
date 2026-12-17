@@ -1,5 +1,10 @@
 # Release history
 
+## 0.5.1 • Rendering and construction
+- Combine rigid game geometry by material and spatial region while keeping animated joints, geometry detail and collisions.
+- Reuse construction meshes and keep unaffected plots and collision bodies in place when editing.
+- Identify the renderer in benchmark reports and omit unsupported GPU timings. The original eight benchmark scenes remain comparable.
+
 ## 0.5.0 • First Steps (local candidate)
 - Reworked Potato with tiled scenery, lighter water and shaders, distant actor models and selective animation updates. Added physics interpolation, calibration and optional adaptive quality.
 - Detect known software renderers in the Web launcher, suggest checking acceleration and start fresh profiles on Potato.

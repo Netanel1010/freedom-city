@@ -55,6 +55,7 @@ func build():
 	marina()
 	arcade()
 	home()
+	MeshBatches.merge(self,get_children().filter(func(n):return n!=rod and n!=line),true)
 	for p in Data.TOKENS:
 		var coin=joint(p+Vector3.UP)
 		base=coin
@@ -64,6 +65,7 @@ func build():
 			tube(Vector3(0,0,k*.065),.51,.027,"ffe17d",Vector3(PI/2,0,0),"glow")
 			for i in 3:
 				box(Vector3(0,.07-i*.09,k*.086),Vector3(.46,.036,.02),"c76320")
+		MeshBatches.merge(coin,coin.get_children())
 		medals.append(coin)
 	base=null
 	target=joint(Vector3.ZERO)

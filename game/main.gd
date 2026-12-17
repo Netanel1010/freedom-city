@@ -56,6 +56,7 @@ func _ready():
 	folks.build()
 	fest.setup(self)
 	adv.setup(self)
+	city.MeshBatches.arrays_by_mesh.clear()
 	audio.build(input.cfg)
 	add_child(dusk)
 	dusk.setup(self)

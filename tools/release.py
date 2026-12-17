@@ -6,7 +6,7 @@ from verify_notices import verify
 from source_bundle import SOURCE, source_files
 base=Path(__file__).resolve().parents[1]
 dist=base/'release'
-version='0.5.0'
+version='0.5.1'
 win=dist/('windows-'+version)
 site=dist/'site'
 dest=dist/('SHA256SUMS-'+version+'.txt')

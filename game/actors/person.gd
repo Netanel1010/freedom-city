@@ -87,6 +87,12 @@ func build(coat="e86a32",pants="25334b",skin="bc7957",hair="352739",player=false
 		ball(Vector3(0,-.44,-.056),Vector3(.199,.093,.363),cream)
 		box(Vector3(k*.092,-.384,-.059),Vector3(.015,.035,.123),coat,Vector3(.18,0,0))
 	base=null
+	if player:batch_rig()
+
+func batch_rig():
+	for joint_node in [hips,chest]+legs+knees+arms+elbows:
+		MeshBatches.merge(joint_node,joint_node.get_children())
+	MeshBatches.merge(head,head.get_children().filter(func(n):return not n in eyes))
 
 func animate(dt,speed,duck=false,air=false):
 	blend=lerpf(blend,minf(speed*.26,1.),1.-exp(-dt*14))

@@ -12,7 +12,8 @@ var sparks=[]
 var age=0.
 var burst_point
 var burst_time=0.
-var plot_key=""
+var plot_instances={}
+var plot_templates={}
 var detail=true
 var economy=false
 var distant_clock=0.
@@ -71,6 +72,9 @@ func animal(j):
 	for side in [-1,1]: ball(Vector3(side*.139,.18,0),Vector3(.2,.52,.18),accent,Vector3(0,0,-side*.81))
 	base=body
 	ball(Vector3(0,.47,.67),Vector3(.5,.52,.55),accent)
+	for part in leaf.get_children():part.reparent(body)
+	MeshBatches.merge(body,body.get_children())
+	leaf.queue_free()
 	critters.append(body)
 	base=null
 
@@ -138,12 +142,14 @@ func build():
 	box(Vector3(10,.61,0),Vector3(2.59,1.48,3.31),"2183ac")
 	box(Vector3(10,1.48,0),Vector3(2.92,.23,3.73),"ff7042")
 	for i in [-1,0,1]: box(Vector3(8.66,.73,i),Vector3(.09,.97,.76),"ffdf8b",Vector3.ZERO,"glow")
+	for prop in [dock,ruin,boat]:MeshBatches.merge(prop,prop.get_children())
 	base=null
 	for loc in D.NODES:
 		var piece=joint(Vector3(loc[0],0,loc[1]))
 		base=piece
 		pile(loc[2])
 		box(Vector3(0,1.47,0),Vector3.ONE*.22,"ffd65f" if loc[2]!=4 else "86ffe7",Vector3(0,.32,PI/4),"glow")
+		MeshBatches.merge(piece,piece.get_children())
 		pickups.append(piece)
 	base=null
 	for i in 4: animal(i)
@@ -157,9 +163,10 @@ func build():
 		dot.visible=false
 		sparks.append(dot)
 
-func model(kind,pos,rot,preview=false):
-	var obj=joint(pos)
-	obj.rotation.y=rot*PI*.5
+func plot_template(kind):
+	if plot_templates.has(kind):return plot_templates[kind]
+	var obj=joint(Vector3.ZERO)
+	obj.hide()
 	base=obj
 	var size=Vector3(1.78,1.,1.78)
 	match kind:
@@ -202,25 +209,47 @@ func model(kind,pos,rot,preview=false):
 				if kind==6: box(Vector3(.58*sin(a),.58*cos(a),-.35),Vector3(.28,.82,.12),"ffb33e",Vector3(0,0,-a))
 			size=Vector3(.86,2.2,.86)
 	base=null
+	MeshBatches.merge(obj,obj.get_children())
+	for moving in obj.get_children():
+		if moving.name in ["crop","fan"]:MeshBatches.merge(moving,moving.get_children())
+	MeshBatches.arrays_by_mesh.clear()
+	obj.set_meta("footprint",size)
+	plot_templates[kind]=obj
+	return obj
+
+func model(kind,pos,rot,preview=false):
+	var template=plot_template(kind)
+	var obj=template.duplicate(0)
+	obj.position=pos
+	obj.rotation.y=rot*PI*.5
+	add_child(obj)
+	obj.show()
 	if not preview:
-		var node=solid(pos+Vector3.UP*size.y*.5,size,rot*PI*.5)
-		node.reparent(obj)
+		var size:Vector3=template.get_meta("footprint")
+		var collision=solid(pos+Vector3.UP*size.y*.5,size,rot*PI*.5)
+		collision.reparent(obj)
 	return obj
 
 func sync(s):
 	for i in pickups.size(): pickups[i].visible=not i in s.picked
 	boat.visible=s.restored
 	ruin.visible=not s.restored
-	var key=JSON.stringify(s.built.map(func(a):return a.slice(0,4)))
-	if plot_key!=key:
-		for p in plots:
-			remove_child(p)
-			p.queue_free()
-		plots.clear()
-		plot_key=key
-		for part in s.built: plots.append(model(part[0],D.site(part),part[3]))
-	for i in plots.size():
-		if s.built[i][0]==1: plots[i].get_node("crop").scale=Vector3.ONE*(.35+.21*s.built[i][4])
+	# Retain each unchanged model and collision body through edits, growth and saves.
+	var next={}
+	plots.clear()
+	for part in s.built:
+		var key=Vector4i(part[0],part[1],part[2],part[3])
+		var plot=plot_instances.get(key)
+		if plot==null:plot=model(part[0],D.site(part),part[3])
+		next[key]=plot
+		plots.append(plot)
+		if part[0]==1:plot.get_node("crop").scale=Vector3.ONE*(.35+.21*part[4])
+	for key in plot_instances:
+		if not next.has(key):
+			var removed=plot_instances[key]
+			remove_child(removed)
+			removed.queue_free()
+	plot_instances=next
 
 func burst(p):
 	burst_point=p
@@ -238,7 +267,8 @@ func tick(dt,s,player):
 			dot.scale=Vector3.ONE*.105*maxf(.02,1.-f)
 	for i in pickups.size():
 		if pickups[i].visible and player.distance_squared_to(pickups[i].position)<1200.:
-			pickups[i].position.y=.047+sin(3.*age+i)*.045 if detail else 0.
+			var height=.047+sin(3.*age+i)*.045 if detail else 0.
+			if pickups[i].position.y!=height:pickups[i].position.y=height
 	for i in plots.size():
 		if s.built[i][0]==6: plots[i].get_node("fan").rotate_z(dt*1.3)
 	distant_clock+=dt
