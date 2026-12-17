@@ -31,6 +31,8 @@ A single-player 3D life sim on the coast. Head out from your apartment, share a 
 
 *The banner is generated promotional art. The gallery shows the actual game, including in-engine camera views.*
 
+[Settings guide in English](docs/SETTINGS-EN.md) · [מדריך ההגדרות בעברית](docs/SETTINGS-HE.md)
+
 ## Your first few minutes
 
 1. **Browser** · Open [the game](https://netanel1010.github.io/freedom-city/) and select Play. Click the game for mouse look. **Windows** · Get the Windows x64 ZIP from the [latest release](https://github.com/Netanel1010/freedom-city/releases/latest), extract the whole folder and run `Freedom City.exe`.

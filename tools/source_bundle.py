@@ -12,7 +12,7 @@ def source_files():
     names = set("""
         LICENSE README.md .gitignore .gitattributes CHANGELOG.md CONTRIBUTING.md
         docs/ASSET_LICENSES.md Play-Web.cmd Benchmark.cmd licenses/GODOT_NOTICES.txt
-        docs/ECHO.md docs/QA05.md docs/WEB.md docs/QA04.md docs/START_HERE.txt
+        docs/ECHO.md docs/SETTINGS-EN.md docs/SETTINGS-HE.md docs/QA05.md docs/WEB.md docs/QA04.md docs/START_HERE.txt
         .github/workflows/pages.yml .github/workflows/windows-release.yml
         game/project.godot game/export_presets.cfg game/main.tscn game/main.gd
         game/ui/Heebo-OFL.txt game/ui/Heebo.ttf game/freedom-city.svg
